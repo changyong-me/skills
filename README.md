@@ -2,6 +2,14 @@
 
 Personal collection of agent skills for software engineering, workflow orchestration, and codebase maintenance.
 
+## Approach
+
+Skills in this repo draw from three complementary collections:
+
+- **Workflows** ([`tstack`](https://github.com/t3dotgg/tstack)): end-to-end delivery workflows (reviewing, filing, babysitting, and shipping changes) with tight scope defense.
+- **Philosophy** ([`pstack`](https://github.com/backnotprop/pstack)): fix root causes, strip AI slop, and encode constraints in architecture, types, lints, and verification checks rather than comments or prose.
+- **Craft** ([`mattpocock/skills`](https://github.com/mattpocock/skills)): small, composable, model-agnostic skills with progressive disclosure and clear, readable outputs.
+
 ## Layout
 
 Skills are grouped into three categories:
@@ -9,5 +17,3 @@ Skills are grouped into three categories:
 - `engineering/`: engineering craft (technical writing, architecture, pull requests, review loops).
 - `workflow/`: execution modes (discussion, prototyping, autonomous runs).
 - `maintenance/`: ongoing codebase health and verification.
-
-Each skill lives in its own directory with `SKILL.md` as the entry point, optional `references/` for branch-specific material, and optional `agents/openai.yaml` for Codex metadata.
