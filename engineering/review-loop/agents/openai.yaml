@@ -1,0 +1,3 @@
+interface:
+  display_name: "Review Loop"
+  short_description: "Iterative two-axis bugs and slop review"
