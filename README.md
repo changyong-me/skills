@@ -2,6 +2,14 @@
 
 Personal collection of agent skills for software engineering, workflow orchestration, and codebase maintenance.
 
+## Installation
+
+Use the [skills CLI](https://skills.sh/) to choose which skills to install and which agents to install them for.
+
+```sh
+npx skills add changyong-me/skills
+```
+
 ## Approach
 
 Skills in this repo draw from three complementary collections:
