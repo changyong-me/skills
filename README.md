@@ -12,8 +12,8 @@ Skills in this repo draw from three complementary collections:
 
 ## Layout
 
-Skills are grouped into three categories:
+Each skill lives in `skills/<category>/<skill-name>/`.
 
-- `engineering/`: engineering craft (technical writing, architecture, code review, pull requests).
-- `workflow/`: task execution (intent clarification, prototyping, autonomous runs).
-- `maintenance/`: ongoing codebase health and verification.
+- [`engineering/`](skills/engineering/) covers technical writing, architecture, code review, and pull requests.
+- [`workflow/`](skills/workflow/) covers intent clarification, prototyping, and autonomous runs.
+- [`maintenance/`](skills/maintenance/) covers ongoing codebase health and verification.

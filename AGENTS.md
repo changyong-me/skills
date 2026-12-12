@@ -1,0 +1,7 @@
+# Working on skills
+
+Follow [tech-writing](skills/engineering/tech-writing/SKILL.md) when writing or editing skills. Use sentence case for all headings, including the title.
+
+Keep skills portable across models and harnesses. Omit model IDs, model selection rules, and harness-specific tool names.
+
+Run `python3 scripts/skills.py sync` after adding a skill or changing its metadata. Run `python3 scripts/skills.py check` after any skill change.
