@@ -1,69 +1,65 @@
 ---
 name: review-loop
-description: Iterative two-axis bugs and slop review. Use when hardening code changes you're editing before shipping or when another workflow requests a review pass.
+description: Clean up a diff and review it for bugs. Use when hardening a change before shipping or when another workflow requests a review pass.
 ---
 
 # Review loop
 
-Iterative review loop for hardening a change before (or after) opening a pull request. Two independent, read-only reviewers inspect from separate lenses:
-
-- **Bugs**: does the change work, preserve callers, and match intent without introducing hazards?
-- **Slop**: does the diff introduce structural workarounds, misleading tests, unsafe suppressions, unnecessary comments, or redundant agent instructions?
-
-A change can pass one axis and fail the other: bug-free code can still drown in alibi comments and symptom guards, while spotless code can break a caller. Keep both axes separate in your tracking log and final report so one never masks the other.
-
-Treat each finding as a hypothesis. You have the final say on what to fix. Make the smallest root-cause fix that resolves verified findings. Defend scope and push back with evidence when a reviewer is wrong.
+Clean up the diff once. Then have one reviewer check the change for bugs. You decide which findings to fix and verify the result.
 
 ## Budget
 
-Default 3 rounds total. Extend to 5 only when a `critical` or `major` finding remains open with concrete evidence in security, auth, permissions, data loss, or state and concurrency, or when the user asks.
+Allow three review rounds after cleanup. Extend to five only if the user asks or a verified `critical` or `major` finding remains open involving security, authentication, permissions, data loss, state, or concurrency.
 
-Keep one **tracking log** split by axis (`B1…` for `bugs`, `S1…` for `slop`) recording each ID, severity (`critical`, `major`, or `minor`), status (`fixed`, `rejected`, `declined`), and evidence.
+## Running each pass
 
-## Process
+Use `tech-writing` for task briefs. Start a fresh subagent for cleanup and for each review round. Give it the linked brief, repository path, base SHA, diff command, untracked files in scope, intent, exclusions, and current check results. Tell it not to commit, push, change the PR, or start subagents.
 
-### 1. Pin scope and baseline
+Wait without polling or editing the scoped files. On a timeout, error, or empty reply, cancel the agent and confirm it stopped. Check for partial edits before retrying the same pass with the current log.
 
-Check `git status --short` first so unrelated working-tree edits stay out of scope; if changes do not separate cleanly by path, stop and ask.
+After cleanup and each review round, commit the fixes from that pass once checks show no new failures against the baseline. Leave them uncommitted if you're reviewing only uncommitted changes or the user asked you not to commit.
 
-Resolve one fixed base (PR merge-base, `git merge-base HEAD origin/<default-branch>`, a user-named ref, or `HEAD` for uncommitted changes only) and confirm the scoped diff (including untracked files in scope) is non-empty. Reuse that exact diff command every round.
+## 1. Set the scope
 
-State intent and out-of-scope in 1 to 2 sentences, and run covering checks. Fix failures caused by this change before dispatching; note any missing or pre-failing checks for the reviewers.
+Run `git status --short`. Exclude unrelated changes. If you can't separate them by path, stop and ask.
 
-### 2. Run both reviewers in parallel
+Pick a base commit and reuse the same diff command throughout. Use the PR's merge base, `git merge-base HEAD origin/<default-branch>`, a user-specified ref, or `HEAD` for uncommitted changes only. Include untracked files in scope and confirm there's a change to review.
 
-Read [`references/bugs.md`](references/bugs.md) and [`references/slop.md`](references/slop.md), then launch both read-only reviewers in parallel with fresh contexts and no subagent spawning.
+State the intent and what's out of scope in one or two sentences. Run covering checks and fix failures introduced by the change. Record the baseline, including any missing checks and pre-existing failures.
 
-Pass each reviewer the repository path, base SHA, exact diff command, untracked files in scope, intent, out-of-scope, check results, and the full text of its axis reference.
+## 2. Deslop
 
-Keep scoped files untouched while reviews run and wait without polling. A timeout, error, or empty reply is never a pass: cancel, verify stopped, and restart with the current tracking log.
+Capture the scoped diff, then have the [cleanup agent](references/deslop.md) edit the files directly. Run cleanup once, before the first review.
 
-### 3. Verify findings and apply minimal fixes
+Compare the result with the pre-cleanup diff. Keep only justified changes in scope and rerun the affected checks. If cleanup introduced a regression, fix it and rerun the checks. Refresh the diff before handing it to the reviewer.
 
-Verify every finding and re-judge its severity yourself before editing. For bugs, trace the failure from a real caller or supported use case. Another code path, rare edge case, minor perf cost, or a bare "add a test" request that fails the repo's testing bar is `minor` regardless of its incoming label.
+## 3. Review
 
-For each proposed comment deletion, check the code and decide whether the evidence supports an [exception](references/slop.md#comments-and-suppressions).
+Start one [read-only reviewer](references/review.md). The first round covers the full cleaned diff. Track each finding by ID, severity, status, and evidence.
 
-- **Agree**: accept only verified `critical` or `major` findings within scope. If the fix requires a change to the data model, API, or state ownership, consult the `architecture` skill. Apply the smallest root-cause fix. Prefer deleting, narrowing, or encoding constraints in types or API shape over adding symptom guards, locks, caches, options, or prose alibis. Prove behavioral fixes with a repro, throwaway test, or runtime check; commit a permanent test only when it clears the repo's testing bar, and delete throwaway repro tests afterward.
-- **Reject**: record concrete evidence (`file:line`, test, or command output). Treat `rejected` findings as closed unless new evidence overturns your decision. Never agree just to end the loop.
-- **Decline**: if a valid finding is out of scope or `minor`, log it as a follow-up with a one-line reason.
+## 4. Answer findings
 
-Update both axis logs, re-run covering checks, and check `git diff --shortstat <base>`; if review edits bloated the diff, trim first. Commit the round's verified fixes once checks pass so each round has a clean checkpoint and delta (keep edits in the working tree only when reviewing uncommitted-only changes or asked not to commit).
+Trace each reported failure from a real caller or supported use case. Judge [severity](references/review.md#severity) yourself.
 
-### 4. Re-run only what changed
+- **Fix** verified `critical` and `major` issues in scope. Prefer deleting or narrowing code over adding guards, locks, caches, or options. Use `architecture` for changes to the data model, API, or ownership of state.
+- **Reject** unsupported claims with evidence from the code, a test, or command output.
+- **Decline** minor or out-of-scope suggestions. Record the reason in one line.
 
-If budget remains, re-run each axis that still qualifies.
+Prove each behavioral fix with a reproduction, temporary test, or runtime check. Keep a permanent test only if it meets the repo's testing standards and catches a realistic regression that existing checks miss. Remove temporary tests.
 
-- Re-run `bugs` when an open `critical` or `major` `B*` remains or behavior code changed since its last review. Pure comment, doc, or format edits and test deletions need no `bugs` re-run.
-- Re-run `slop` when an open `critical` or `major` `S*` remains or code, comments, suppressions, tests, or agent prose were added or rewritten since its last review. Simple deletions of flagged comments, prose, or tests need no `slop` re-run.
+Update the log and inspect `git diff --shortstat <base>`. Trim unnecessary changes, then rerun covering checks on the final diff.
 
-For each qualifying axis, launch a fresh reviewer carrying the Step 2 inputs with current check results, its updated tracking log (`fixed`, `rejected`, `declined` with evidence), the base diff, and the delta since its last review annotated with the finding IDs that motivated each edit, following the Round 2+ rule in its axis reference. If a `B*` and `S*` conflict, the verified bug fix wins and its shape is negotiated with `slop`. Return to Step 3 when results arrive.
+## 5. Decide whether to review again
 
-### 5. Stop and report
+Run another round if a `critical` or `major` finding remains open or the implementation changed since the last review. Trimming redundant tests or editing comments, docs, or formatting alone doesn't trigger a round.
 
-- **Clean**: neither axis qualifies for another round, zero `critical` or `major` findings remain open, checks match or beat the Step 1 baseline, and you have no unresolved material concerns.
-- **Escalate**: you cannot resolve a material concern with the available evidence, or the budget runs out while another review is required. Summarize the evidence and what remains unresolved for the user to decide.
+If a round is needed and budget remains, return to step 3. Include the log, the current diff against the same base, and the changes since the last review with the IDs they address.
 
-Run `git push` only after a `Clean` stop and only when the user asked to push, ship, or update a PR.
+## 6. Stop and report
 
-Report rounds run, diff size before and after, and push status. For each axis, list the fixes and give reasons for rejected findings and declined follow-ups.
+- **Clean** means no further round is needed, checks show no new failures against the baseline, and you have no unresolved material concerns.
+- **Escalate** if you can't resolve a material concern or need another round after exhausting the budget. Show the evidence and explain what the user needs to decide.
+
+Push only after a clean review and only if the user asked to push, ship, or update a PR.
+
+Report the cleanup, review rounds, diff size before and after, and push status. Include the number of comments and suppressions removed, the exceptions that justified keeping others, and any unenforced constraints and their risks. List the fixes and explain rejected or declined findings.
