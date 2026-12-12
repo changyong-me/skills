@@ -12,6 +12,8 @@ Look for tests that pass when the behavior breaks or fail when only the implemen
 
 Give each piece of state one owner and each task one supported way to do it. Hide internal APIs so the wrong import fails. Replace lists that have to change together with a single source of truth. Check callers before removing obsolete paths and dead examples.
 
-Use types to rule out invalid states. If the mistake still compiles, add a lint rule or CI check whose error names the file, type, or function to use instead. When a violation is widespread, block new occurrences without forcing a repo-wide rewrite. Keep any approved exception on the offending line with its reason and expiry date.
+Use types to rule out invalid states. If the mistake still compiles, add a lint rule or CI check whose error names the file, type, or function to use instead. When a violation is widespread, block new occurrences without forcing a repo-wide rewrite. Require human approval for each exception and record its reason and expiry date on the offending line.
 
 Fix tests that depend on implementation details or miss the regression they cover. Remove them if they serve no purpose.
+
+Verify that each new check fails on a real past mistake and passes on the fix.
