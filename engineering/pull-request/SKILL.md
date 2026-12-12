@@ -7,51 +7,47 @@ description: Use when writing, opening, updating, babysitting, or merging a pull
 
 If the user only wants a title or description, follow [Writing a pull request](references/writing.md) and return the text without publishing it.
 
-For an existing PR, confirm the repository, base branch, and head commit.
-
-If the user only wants status updates, leave the PR untouched. Commit, push, and post replies only as authorized.
+For an existing PR, confirm the repository, base branch, and head commit. Stay read-only for status requests. Commit, push, and post replies only as authorized.
 
 ## Open or update a pull request
 
-Before opening a PR, check whether there's already one from the same repository and branch into the intended base. If it's open, use it. If the user asked you to update a PR that's already closed, tell them what happened and stop.
+Reuse an open PR from the same head repository and branch into the intended base. If the user asked to update a closed PR, report its status and stop.
 
-For a new PR or a code update, fetch the base and read `git diff <base>...HEAD` alongside `git status --short`. Make sure everything the user asked for is on the branch and no unrelated commits slipped in.
+For a new PR or a code update, fetch the base and inspect `git diff <base>...HEAD` alongside `git status --short`. Confirm the branch includes all requested changes and no unrelated commits.
 
-Before pushing, run the checks that cover the change and verify the result directly. Try the feature as a user would or inspect the output. For a bug fix, try the same steps before and after the fix. Green CI alone doesn't tell you whether the change works.
+Before pushing, run covering checks and verify the result directly. Exercise the feature as a user would or inspect the output. For bug fixes, run the same reproduction steps before and after the fix. Green CI alone doesn't prove the change works.
 
 Follow [Writing a pull request](references/writing.md) for the title and body. For a description edit, use the published diff and leave the branch alone. Preserve the author's edits and the PR's draft status unless asked to change them.
 
-Check the text, logs, and attachments for secrets and private details. Open or update the PR, then read it back to verify the base, head, and published changes. If the request timed out, check what landed before retrying.
+Check the text, logs, and attachments for secrets and private details. Open or update the PR, then read it back to verify the base, head, and published changes. After a timeout, check what landed before retrying.
 
 Return the PR link and stop unless the user also asked you to babysit or merge it.
 
 ## Babysit a pull request
 
-If the PR has merged, closed, or become unnecessary because another PR solved the problem, tell the user and stop. Only close the PR if they ask you to.
+If the PR has merged, closed, or been superseded by another PR, report what happened and stop. Close a PR only on request.
 
-Before you wait for anything new, read the diff, checks, reviews, and unresolved threads. An older comment can still apply to the latest commit.
+Before waiting, read the current diff, checks, reviews, and unresolved threads, including older comments that still apply to the latest commit.
 
 ### Decide what needs fixing
 
-Treat review comments as hypotheses. You decide what to fix. Can you trigger the failure on the latest commit? Trace the code from a real caller or a supported use case to find out.
+Treat each finding as a hypothesis. You have the final say on what to fix. Trace the reported failure from a real caller or supported use case on the current head.
 
-A PR can grow one small suggestion at a time. Fix only problems that matter within the scope of this PR. Leave speculative edge cases, optional tests, and unrelated improvements out of the diff. Only revisit a rejected finding if new evidence gives you reason to reconsider.
+Fix only verified, material problems within scope. Leave speculative edge cases, optional tests, and unrelated improvements out of the diff. Treat rejected findings as closed unless new evidence overturns your decision.
 
-When a check fails, read the logs for the failing step. Does it also fail on the base branch? Fix failures this PR introduced. Retry once if the logs point to a temporary problem. If a failure on the base branch or a problem with CI itself keeps blocking the PR, tell the user.
+For CI failures, inspect the failing step's logs and compare results with the base branch. Fix failures introduced by this PR. Retry once if the logs indicate a transient failure. Report persistent infrastructure or baseline failures that block the PR.
 
-Reproduce the failure and make the smallest fix that addresses its cause. If the fix changes the data model, API, or ownership of state, consult the `architecture` skill.
+Reproduce the failure and apply the smallest root-cause fix. If the fix changes the data model, API, or state ownership, consult the `architecture` skill. Verify the fix before pushing. After each push, check the new head and rerun any checks affected by the change.
 
-Verify the fix before pushing. Once you've pushed, check the latest commit. If the fix changed something you'd already tested, test it again.
-
-If you have permission to reply, link to the commit that fixed the problem and explain how you verified it, or say why you declined the suggestion. Resolve threads only with permission. If a reviewer needs to sign off, leave that to them.
+When authorized to reply, link to the commit and explain how you verified the fix, or state why you declined the suggestion. Resolve threads only with permission and leave human sign-off to the reviewer.
 
 ### Wait for changes
 
-Check [merge readiness](#check-merge-readiness) after each pass. If the PR is ready, send the link and stop unless the user also requested a merge. If only human approval, a draft status change, or a decision remains, report what's needed and stop.
+Check [merge readiness](#check-merge-readiness) after each pass. If the PR is ready, return the link and stop unless the user also requested a merge.
 
-If the remaining checks or reviews can't start while the PR is a draft, tell the user which ones are blocked and stop.
+If only human approval, a draft status change, or a decision remains, report what's needed and stop. If draft status blocks the remaining checks or reviews, name them and stop.
 
-Use one watcher per PR to wait for the checks and automated reviews the repository requires. If you have no PR watcher, run [`scripts/pr-wait`](scripts/pr-wait) from the skill directory with Python 3 and an authenticated GitHub CLI.
+Use one watcher per PR to wait for the checks and automated reviews the repository requires. If no watcher is available, run [`scripts/pr-wait`](scripts/pr-wait) from the skill directory with Python 3 and an authenticated GitHub CLI.
 
 1. Run `scripts/pr-wait <pr-url>` before inspecting the PR to get a snapshot token.
 2. If you still need to wait, run `scripts/pr-wait <pr-url> --since <token>`. It prints a token when the snapshot changes or five minutes pass. Some changes, like a reviewer resolving a thread, can leave the token unchanged.
@@ -61,22 +57,20 @@ Stay quiet between meaningful changes. Stop watching when you hand off.
 
 ## Check merge readiness
 
-Fetch the base branch and check the PR on GitHub. The latest commit is ready to merge when all of these are true.
+Fetch the base branch and verify all of the following against the current PR head on GitHub.
 
-- The PR is open, ready for review, and targets the right branch.
-- GitHub says the branch can merge cleanly. Since the last successful run, no one has changed the same files on the base branch.
-- You've verified what the PR now does. All required checks have passed. If you can't see any checks, find out whether the repository requires them.
-- Every automated review the repository requires has finished. A bot's advisory finding doesn't block the merge once you've rejected it with evidence.
-- You've addressed the issues that matter and resolved any blocking conversations. The PR has all required approvals. No human reviewer is still asking for changes.
+- The PR is open, ready for review, and targets the intended base.
+- GitHub confirms the branch can merge cleanly. No base commits since the last successful run touched the PR's files.
+- Direct verification covers the current diff and all required checks have passed. If no checks appear, confirm whether the repository requires any.
+- All required automated reviews have finished. A bot's advisory finding doesn't block the merge once you've rejected it with evidence.
+- All material findings and blocking conversations are resolved, required approvals are in place, and no human reviewer still requests changes.
 
-If the branch is behind or has conflicts, bring it up to date. Do the same if the base branch changed any of the PR's files since the last successful run.
-
-Follow the repository's usual practice for updating the branch. If you need permission or a decision on a conflict, stop and tell the user what you need. Once you've updated the branch, review the diff and repeat the checks on the new commit.
+Update the branch if GitHub reports it as behind or conflicting, or if new base commits touched the PR's files since the last successful run. Follow the repository's usual method. If you lack permission or a conflict requires a decision, stop and report the blocker. Review the updated diff and rerun checks on the new head.
 
 ## Merge the pull request
 
-Only merge if the user explicitly asked you to. If required checks or reviews are still running, [wait for changes](#wait-for-changes). Check readiness again just before merging. If someone has pushed since you last checked, review what changed.
+Merge only on explicit request. If required checks or reviews are still running, [wait for changes](#wait-for-changes). Recheck readiness immediately before merging and review any commits pushed since the last check.
 
-Use the repository's usual merge method. Never bypass branch protections. Make sure you merge the exact commit you verified, for example with `gh pr merge <pr-url> --match-head-commit <sha>`. If the head has changed, check readiness again.
+Use the repository's merge method without bypassing branch protections. Match the verified head SHA with `gh pr merge <pr-url> --match-head-commit <sha>` or its equivalent. If the head changes, repeat the readiness check.
 
-If the repository uses a merge queue, follow the PR until it merges or leaves the queue. Report success only after GitHub confirms the merge into the intended base. Include the PR link and merge commit. If the PR closes without merging or leaves the queue unmerged, report what happened.
+Follow a queued PR until it merges or leaves the queue. Report success only after GitHub confirms the merge into the intended base. Include the PR link and merge commit. If the PR closes or leaves the queue unmerged, report what happened.
