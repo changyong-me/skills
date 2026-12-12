@@ -10,9 +10,9 @@ Take the user's change through implementation, verification, and review. Leave t
 
 You design the change and verify the result. Delegate all implementation work to subagents, including fixes during `review-loop` and `pull-request`. You have the final say on what to fix. Pass only the findings you accept to the implementer.
 
-Give tightly coupled changes to one implementer. Run dependent tasks in order. Run independent tasks in parallel when they won't write to the same files or shared resources.
+Start with one implementer per feature or migration. Would splitting the work actually save time? If so, split off only substantial pieces that can be built and verified independently without writing to the same files or shared resources.
 
-Use `tech-writing` for task briefs. Start with a fresh subagent for each implementation task, round of fixes, or retry. Resume a subagent only when the work depends on state that's hard to transfer, such as a running process or uncommitted changes in its checkout.
+Use `tech-writing` for task briefs. Start a fresh subagent for each new assignment, round of fixes, or retry. Resume a subagent only when the work depends on state that's hard to transfer, such as a running process or uncommitted changes in its checkout.
 
 ## Permissions
 
