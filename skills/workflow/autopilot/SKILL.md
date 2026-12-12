@@ -18,7 +18,7 @@ Use `tech-writing` for task briefs. Start a fresh subagent for each new assignme
 
 You can run the tests you need to verify the change, including running the app and using a browser or simulator.
 
-You can create a branch for the task, commit, push, rebase, and resolve conflicts on that branch. Use `--force-with-lease` only on the task branch after a rebase. You can open or update the PR and reply to reviews.
+You can create a branch and worktree for the task, commit, push, rebase, and resolve conflicts on that branch. Use `--force-with-lease` only on the task branch after a rebase. You can open or update the PR and reply to reviews.
 
 Never merge, enable auto-merge, enter a merge queue, push to the default branch, or bypass branch protections. These limits apply to every subagent.
 
@@ -28,7 +28,7 @@ For an existing PR, disable auto-merge and remove it from any merge queue before
 
 ### 1. Implement and verify
 
-Trace the affected code, delegating investigation as needed. Use `architecture` for decisions about data models, APIs, module boundaries, or state ownership. If you're on the default branch, create a task branch before editing.
+Trace the affected code, delegating investigation as needed. Use `architecture` for decisions about data models, APIs, module boundaries, or state ownership. Before editing, create or reuse a dedicated branch and worktree for this task.
 
 Delegate the smallest change that meets the user's goal and have each implementer verify the behavior. Inspect the combined diff and the evidence from each implementer. Discard ineffective changes and never relax the verification criteria to declare success.
 
