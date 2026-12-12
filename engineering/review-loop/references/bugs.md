@@ -18,6 +18,6 @@ Skip comments, style, and cleanup bloat (the `slop` reviewer owns those) unless 
 
 ## Reporting
 
-Report findings with stable IDs (`B1`, `B2`, …), each stating its severity (`critical`, `major`, or `minor`), location (`file:line`), claim, and smallest fix. If no findings apply, report a clean pass.
+Report findings with stable IDs (`B1`, `B2`, …), each stating its severity (`critical`, `major`, or `minor`), location (`file:line`), claim, and smallest fix. Show how a real caller or supported use case reaches the failure and what breaks. If no findings apply, report a clean pass.
 
-On Round 2+, check only open `B*` IDs and newly changed code. Mark each prior open ID as resolved or still open with a reason, and open a new `B*` ID only for a regression introduced by the new edits.
+On Round 2+, check only open `B*` IDs and newly changed code. Revisit a rejected finding under its original ID only if new evidence contradicts the reason for rejection. Mark each prior open ID as resolved or still open with a reason, and open a new `B*` ID only for a regression introduced by the new edits.

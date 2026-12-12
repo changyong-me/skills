@@ -40,4 +40,4 @@ Check this area only when the diff edits `AGENTS.md`, `CLAUDE.md`, rules, or ski
 
 Report findings with stable IDs (`S1`, `S2`, …), each stating its severity (`critical`, `major`, or `minor`), location (`file:line`), claim, and suggested action (`delete`, `trim`, `fold`, or `reshape`). Quote any unverified external-rule comments separately with their `file:line` for human confirmation. If nothing applies, report a clean pass.
 
-On Round 2+, check only open `S*` IDs and newly changed code. Mark each prior open ID as resolved or still open with a reason, and open a new `S*` ID only for slop introduced by the new edits.
+On Round 2+, check only open `S*` IDs and newly changed code. Revisit a rejected finding under its original ID only if new evidence contradicts the reason for rejection. Mark each prior open ID as resolved or still open with a reason, and open a new `S*` ID only for slop introduced by the new edits.
