@@ -14,6 +14,6 @@ Skills in this repo draw from three complementary collections:
 
 Skills are grouped into three categories:
 
-- `engineering/`: engineering craft (technical writing, architecture, pull requests, review loops).
-- `workflow/`: execution modes (discussion, prototyping, autonomous runs).
+- `engineering/`: engineering craft (technical writing, architecture, code review, pull requests).
+- `workflow/`: task execution (intent clarification, prototyping, autonomous runs).
 - `maintenance/`: ongoing codebase health and verification.
