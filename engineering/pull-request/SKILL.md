@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: Use when writing, opening, updating, babysitting, or merging a pull request.
+description: Pull request workflow from creation to merge. Use when writing, opening, updating, babysitting, or merging a pull request.
 ---
 
 # Pull request

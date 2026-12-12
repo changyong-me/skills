@@ -1,6 +1,6 @@
 ---
 name: architecture
-description: Use when designing data models, APIs, or module boundaries, deciding who owns state, or rethinking recurring workarounds.
+description: Software architecture from the caller's perspective. Use when designing data models, APIs, or module boundaries, deciding who owns state, or rethinking recurring workarounds.
 ---
 
 # Architecture

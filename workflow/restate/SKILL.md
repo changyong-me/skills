@@ -1,6 +1,6 @@
 ---
 name: restate
-description: Restate the problem and the desired outcome without making changes.
+description: Restate the problem and goal without making changes.
 disable-model-invocation: true
 ---
 

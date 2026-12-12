@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Iterative bugs-and-slop review loop. Use to harden code changes you are editing before shipping, or when another workflow invokes a review pass.
+description: Iterative two-axis bugs and slop review. Use when hardening code changes you're editing before shipping or when another workflow requests a review pass.
 ---
 
 # Review loop

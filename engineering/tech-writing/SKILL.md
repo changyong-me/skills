@@ -1,6 +1,6 @@
 ---
 name: tech-writing
-description: Technical writing reference. Use when writing or editing repo docs, commit messages, issues, specs, subagent prompts, AGENTS.md/CLAUDE.md, or skills.
+description: Technical writing for humans and agents. Use when writing or editing repo docs, commit messages, issues, specs, subagent prompts, AGENTS.md/CLAUDE.md, or skills.
 ---
 
 # Tech writing
