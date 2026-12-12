@@ -4,16 +4,22 @@ Skill-specific packaging, invocation, and splitting rules. Universal writing pri
 
 ## Invocation choice
 
-Default to **user-invoked** whenever a skill only runs by explicit human command; choose **model-invoked** only when the agent or another skill must reach it autonomously.
+Default to **user-invoked** when the user must explicitly invoke the skill by name. Write `description` as a one-line summary for the user and omit the trigger list.
 
-- **Model-invoked** (omit `disable-model-invocation`): keeps `description` in the agent's always-loaded context so the agent can trigger the skill autonomously and other skills can invoke it (manual human invocation still works).
-  - Write `description` as a sharp model-facing context pointer carrying the distinct trigger branches (apply the pointer rules in [`agent-docs.md`](agent-docs.md)).
-  - An all-reference model-invoked skill is the natural home for shared reference that multiple skills need to invoke.
-- **User-invoked** (`disable-model-invocation: true` in frontmatter, and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex): blocks implicit agent invocation and cross-skill calls so only explicit human invocation (typing the skill name or `$skill`) runs it.
-  - Trades context load for cognitive load (the human is the index; in Claude Code, `description` is omitted from agent context).
-  - Write `description` as a concise one-line human summary with trigger lists stripped.
+Choose **model-invoked** when the agent needs to recognize the task on its own or another skill needs to invoke it. Include each distinct trigger in `description`, following the [context pointer guidelines](agent-docs.md#context-pointers-and-the-two-loads). Users can still invoke the skill directly.
 
-When two user-invoked skills share reference, neither can invoke the other: place the shared material in a plain external file and link to it directly from both skills.
+Automatic discovery takes up context even on unrelated tasks. Explicit invocation relies on the user to remember which skill to call.
+
+If several skills need to invoke the same reference, make it a model-invoked skill. Two user-invoked skills can't invoke each other, so link both to a shared Markdown file when they need the same material.
+
+## Invocation settings
+
+| Platform | File | Field path | Value for user-invoked skills |
+| --- | --- | --- | --- |
+| Claude Code | `SKILL.md` frontmatter | `disable-model-invocation` | `true` |
+| Codex | `agents/openai.yaml` | `policy.allow_implicit_invocation` | `false` |
+
+Omit these settings for model-invoked skills.
 
 ## Splitting by invocation
 

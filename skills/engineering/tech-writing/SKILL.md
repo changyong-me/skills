@@ -7,14 +7,12 @@ description: Technical writing for humans and agents. Use when writing or editin
 
 Reference for writing any technical document: docs, commits, issues, specs, prompts, and skills. Treat every repository artifact as **dual-audience** (read by both humans and agents) unless an agent executes it directly; when both audiences read a document, plain clarity beats agent-only compression.
 
-| Surface | Guidance |
-| --- | --- |
-| Commit message | Subject states the behavioral change in the repo's convention (`git log`); body gives _why_ and observable impact; the diff carries line-level _what_. |
-| Repo doc (README, guide) | Write for a reader with zero session memory; maximize durability across refactors. |
-| Artifact with its own skill or repo template (PR description, ADR) | Take structure from that source; apply the principles below to the prose. |
-| Executable work contract (issue, spec, handoff, PR follow-up, subagent task brief) | Read [`references/task-briefs.md`](references/task-briefs.md). |
-| Reusable agent instruction (`AGENTS.md`, `CLAUDE.md`, agent definition) | Read [`references/agent-docs.md`](references/agent-docs.md). |
-| Skill (body, `description`, references, layout) | Read [`references/agent-docs.md`](references/agent-docs.md) and [`references/skill-mechanics.md`](references/skill-mechanics.md). |
+- For **commit messages**, follow the repo's conventions in `git log`. State the behavioral change in the subject and explain the rationale and observable impact in the body. Leave line-level details to the diff.
+- For **repository docs** such as READMEs and guides, write for readers with no session context and favor guidance that survives refactors.
+- When a **skill or repo template** defines the structure of a PR description, ADR, or other artifact, follow that structure and apply the principles below to the prose.
+- For **executable work contracts** such as issues, specs, handoffs, PR follow-ups, and subagent task briefs, read [`references/task-briefs.md`](references/task-briefs.md).
+- For **reusable agent instructions** such as `AGENTS.md`, `CLAUDE.md`, and agent definitions, read [`references/agent-docs.md`](references/agent-docs.md).
+- For **skills**, including the body, `description`, references, and layout, read [`references/agent-docs.md`](references/agent-docs.md) and [`references/skill-mechanics.md`](references/skill-mechanics.md).
 
 ## Environment as SSOT and durability
 
@@ -46,7 +44,7 @@ Describe **what** must hold (observable behavior, inputs/outputs, invariants, ed
 
 ## Verification bar
 
-Before finalizing any piece of writing, verify every section passes the checks below and any reference the table routed you to:
+Before finalizing, check each section against the relevant references and the criteria below.
 
 - Every fact lives once in one authoritative location, anchored to stable interfaces and concepts while leaving fast lookups to the environment.
 - Conclusions sit at the top, related rules are co-located, and branch-only detail lives behind sharp pointers.
