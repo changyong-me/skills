@@ -1,0 +1,5 @@
+interface:
+  display_name: "Maintain Verification"
+  short_description: "Check a project's verification skill against the running app and update its feature map and scripts"
+policy:
+  allow_implicit_invocation: false
