@@ -6,38 +6,42 @@ Skip general bug-hunting (the `bugs` reviewer owns that) unless a suppression or
 
 ## Comments and suppressions
 
-Flag narration comments, banners, commented-out code, workaround alibis (`IMPORTANT`, `do not remove`, `fine for now`, long justifications), and lint or type suppressions (`eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `type: ignore`) that silence correctness or safety rules.
-
-Only five comment exceptions survive:
+Recommend deleting each comment unless you can show that one of five exceptions applies:
 
 - Legal or license headers.
-- Non-obvious behavior forced by an external dependency, platform, vendor, or protocol we cannot change (if you cannot verify it from docs or source, leave it intact and flag it as an unverified external claim).
+- Non-obvious behavior forced by an external dependency, platform, vendor, or protocol we cannot change.
 - Formatter ignores (`prettier-ignore`) or suppressions for faulty or style-only lint rules.
 - Doc comments defining a public API contract.
 - Issue or RFC links explaining a constraint code cannot express.
 
-Never suggest polishing a workaround comment into a shorter alibi: flag the underlying symbol for an in-scope rename, narrow, type, or reshape.
+Flag narration, banners, and commented-out code. When a comment says `IMPORTANT`, `do not remove`, or explains a workaround, trace the symbol or call it refers to. Check external claims against the relevant docs or source and confirm they still apply to this code path. If you're still unsure, recommend deletion and say what you couldn't verify.
 
-## Structure and diff bloat
+If a comment explains surprising behavior in our own code, name the symbol and suggest a rename, a narrower type, or an API change that makes the behavior clear.
 
-- Flag fragile constraints introduced in this diff as comments, symptom guards, hand-synced duplicate lists, or stringly-typed branches when an in-scope API shape, type, or behavioral check eliminates the mistake cleanly.
-- Flag code, defensive guards, or low-value or redundant tests the intent does not need, naming the action (`delete`, `trim`, or `fold`).
+Check which rule each lint or type suppression disables. If it protects correctness or safety, flag the suppression and identify the code that needs fixing.
+
+## Structural problems
+
+- Flag competing owners of the same state, lists that must be kept in sync by hand, and obsolete paths the change leaves behind. Identify the source of truth or the supported path callers should use.
+- Flag invalid states the diff allows and any guards or comments that work around them. Show how the state can arise and how an in-scope change to the type or API would prevent it.
+- Flag tests that still pass when the behavior they cover breaks, or fail when only the implementation changes. Name the regression the test misses or the implementation detail it depends on.
 
 ## Agent-facing prose
 
 Check this area only when the diff edits `AGENTS.md`, `CLAUDE.md`, rules, or skills:
 
 - Flag claims that restate code, types, package scripts, or existing linters.
-- Flag rules that can be enforced in code within this change. Keep operational, runtime, and security guardrails until verified enforcing code exists.
+- Flag rules this change can enforce through types, APIs, lints, or tests. Keep each rule in the docs until you verify that its replacement catches a real violation.
+- Flag task-specific instructions in always-loaded files when they belong in an on-demand skill or a rule scoped to the relevant paths.
 
 ## Severity
 
-- **critical**: a correctness or safety suppression hiding a live bug, or an in-diff workaround leaving fragile or broken state.
-- **major**: non-exception comments, commented-out code, redundant guards or low-value tests, dead or enforceable agent prose added in this diff, or an in-scope type or API fix that cleanly removes a workaround.
-- **minor**: minor in-diff cleanup below the bar, or a follow-up that would require repo-wide lints or out-of-scope refactors (omit unrelated pre-existing debt outside this diff).
+- **critical**: a correctness or safety suppression hides a live bug, or a workaround in the diff breaks the intended behavior or leaves the system in an invalid state.
+- **major**: any other finding that meets the criteria above and can be fixed within scope.
+- **minor**: optional cleanup or a fix that would expand the scope, such as a repo-wide lint rule or a broader refactor.
 
 ## Reporting
 
-Report findings with stable IDs (`S1`, `S2`, …), each stating its severity (`critical`, `major`, or `minor`), location (`file:line`), claim, and suggested action (`delete`, `trim`, `fold`, or `reshape`). Quote any unverified external-rule comments separately with their `file:line` for human confirmation. If nothing applies, report a clean pass.
+Report findings with stable IDs (`S1`, `S2`, …). Give each finding a severity (`critical`, `major`, or `minor`), location (`file:line`), claim, and supporting evidence. Suggest the smallest in-scope fix or explain what requires a follow-up. If nothing applies, report a clean pass.
 
 On Round 2+, check only open `S*` IDs and newly changed code. Revisit a rejected finding under its original ID only if new evidence contradicts the reason for rejection. Mark each prior open ID as resolved or still open with a reason, and open a new `S*` ID only for slop introduced by the new edits.

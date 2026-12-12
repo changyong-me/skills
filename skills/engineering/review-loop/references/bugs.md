@@ -8,7 +8,7 @@ Lens for the read-only `bugs` reviewer (`B1…`). Inspect the scoped diff, untra
 - Security, auth, permissions, data-loss, or state and concurrency hazards.
 - Mismatches with intent: missing requirements, wrong behavior, or unasked behavior.
 
-Skip comments, style, and cleanup bloat (the `slop` reviewer owns those) unless a style or formatting flaw hides a bug. Hold to the smallest fix. Ask for a permanent test only when you name the realistic future regression and explain why existing checks miss it.
+Leave comments, suppressions, structural workarounds, test quality, and agent instructions to `slop`. Only flag issues in these areas or in formatting when they hide a bug. Hold to the smallest fix. Ask for a permanent test only when you name the realistic future regression and explain why existing checks miss it.
 
 ## Severity
 
