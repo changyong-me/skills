@@ -74,3 +74,13 @@ Merge only on explicit request. If required checks or reviews are still running,
 Use the repository's merge method without bypassing branch protections. Match the verified head SHA with `gh pr merge <pr-url> --match-head-commit <sha>` or its equivalent. If the head changes, repeat the readiness check.
 
 Follow a queued PR until it merges or leaves the queue. Report success only after GitHub confirms the merge into the intended base. Include the PR link and merge commit. If the PR closes or leaves the queue unmerged, report what happened.
+
+## Clean up after merge
+
+Clean up only what this task created. Skip cleanup and explain why if any of these conditions apply.
+
+- The worktree has uncommitted changes.
+- A remaining task branch no longer points to the merged PR's head SHA.
+- Another session or PR still needs the branch or worktree.
+
+Otherwise, remove the linked worktree, then delete any remaining local and remote task branches.
