@@ -9,7 +9,7 @@ Clean up the diff once. Then have one reviewer check the change for bugs. You de
 
 ## Budget
 
-Allow three review rounds after cleanup. Extend to five only if the user asks or a verified `critical` or `major` finding remains open involving security, authentication, permissions, data loss, state, or concurrency.
+Allow up to three review rounds after cleanup. Raise the limit to five if the user asks or the change involves security, authentication, permissions, data loss, or concurrency.
 
 ## Running each pass
 
@@ -47,7 +47,9 @@ Trace each reported failure from a real caller or supported use case. Judge [sev
 
 Prove each behavioral fix with a reproduction, temporary test, or runtime check. Keep a permanent test only if it meets the repo's testing standards and catches a realistic regression that existing checks miss. Remove temporary tests.
 
-Update the log and inspect `git diff --shortstat <base>`. Trim unnecessary changes, then rerun covering checks on the final diff.
+Record the scoped diff size with `git diff --shortstat <base>` before the first review fix. After each fix, compare the current size with that baseline. If the diff has grown substantially, stop immediately. Show the user the size change and wait for approval to continue.
+
+Update the log, trim unnecessary changes, and rerun covering checks on the final diff.
 
 ## 5. Decide whether to review again
 

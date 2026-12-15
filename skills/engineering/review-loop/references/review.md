@@ -6,11 +6,11 @@ Does the change do what the user asked for without breaking callers? Read the sc
 
 ## Severity
 
-Use the first matching level.
+Always classify rare edge cases, issues on other execution paths, and test requests that name no specific regression as `minor`. For all other findings, use the first matching level.
 
-- **critical** blocks a required workflow, breaks an existing caller's contract, or introduces a security, permissions, data loss, or concurrency hazard.
-- **major** causes incorrect behavior in normal use within scope.
-- **minor** covers remaining issues, including rare edge cases, small performance costs, and extra compatibility.
+- **critical** means the change fails to achieve its stated intent.
+- **major** means a real caller will encounter a bug.
+- **minor** covers everything else.
 
 ## Reporting
 
