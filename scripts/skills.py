@@ -111,11 +111,11 @@ def main():
     updates = {}
     skills = sorted(SKILLS.rglob("SKILL.md"))
     if not skills:
-        parser.error("no skills found under skills/<category>/<skill>/")
+        parser.error("no skills found under skills/<skill>/")
 
     for path in skills:
-        if len(path.relative_to(SKILLS).parts) != 3:
-            errors.append(f"{path.relative_to(ROOT)}: expected skills/<category>/<skill>/SKILL.md")
+        if path.parent.parent != SKILLS:
+            errors.append(f"{path.relative_to(ROOT)}: expected skills/<skill>/SKILL.md")
             continue
         try:
             expected = render(path)
@@ -132,7 +132,7 @@ def main():
                 errors.append(f"{target.relative_to(ROOT)}: run python3 scripts/skills.py sync")
 
     if check:
-        for directory in sorted(SKILLS.glob("*/*")):
+        for directory in sorted(SKILLS.iterdir()):
             if not directory.is_dir() or (directory / "SKILL.md").is_file():
                 continue
             if any(not p.name.startswith(".") for p in directory.iterdir()):
