@@ -9,7 +9,7 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ROOT / "skills"
+SKILL_ROOTS = (ROOT / "skills", ROOT / ".agents/skills")
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -109,13 +109,13 @@ def main():
     check = parser.parse_args().command == "check"
     errors = []
     updates = {}
-    skills = sorted(SKILLS.rglob("SKILL.md"))
-    if not skills:
+    skills = [path for root in SKILL_ROOTS for path in sorted(root.rglob("SKILL.md"))]
+    if not any((ROOT / "skills").glob("*/SKILL.md")):
         parser.error("no skills found under skills/<skill>/")
 
     for path in skills:
-        if path.parent.parent != SKILLS:
-            errors.append(f"{path.relative_to(ROOT)}: expected skills/<skill>/SKILL.md")
+        if path.parent.parent not in SKILL_ROOTS:
+            errors.append(f"{path.relative_to(ROOT)}: expected <skill>/SKILL.md directly under a skill root")
             continue
         try:
             expected = render(path)
@@ -132,12 +132,15 @@ def main():
                 errors.append(f"{target.relative_to(ROOT)}: run python3 scripts/skills.py sync")
 
     if check:
-        for directory in sorted(SKILLS.iterdir()):
-            if not directory.is_dir() or (directory / "SKILL.md").is_file():
-                continue
-            if any(not p.name.startswith(".") for p in directory.iterdir()):
-                errors.append(f"{directory.relative_to(ROOT)}: missing SKILL.md")
-        for path in sorted(ROOT.glob("*.md")) + sorted(SKILLS.rglob("*.md")):
+        documents = sorted(ROOT.glob("*.md"))
+        for root in SKILL_ROOTS:
+            documents.extend(sorted(root.rglob("*.md")))
+            for directory in sorted(root.glob("*")):
+                if not directory.is_dir() or (directory / "SKILL.md").is_file():
+                    continue
+                if any(not p.name.startswith(".") for p in directory.iterdir()):
+                    errors.append(f"{directory.relative_to(ROOT)}: missing SKILL.md")
+        for path in documents:
             errors.extend(f"{path.relative_to(ROOT)}: {issue}" for issue in check_document(path))
 
     if errors:

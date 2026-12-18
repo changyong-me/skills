@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Show upstream diffs for local skills without updating their source maps."""
+
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+SKILL = Path(__file__).resolve().parents[1]
+COLLECTION = SKILL.parents[2] / "skills"
+
+
+def sources(name):
+    path = SKILL / "references" / f"{name}.md"
+    text = path.read_text(encoding="utf-8")
+    _, _, body = text.partition("\n## Sources\n")
+    section, _, overrides = body.partition("\n## Overrides\n")
+    if not section.strip() or not overrides.strip():
+        raise ValueError("expected Sources and Overrides sections")
+
+    groups = []
+    for line in section.splitlines():
+        if not line.strip():
+            continue
+        link = re.fullmatch(r"\[([\w.-]+/[\w.-]+)\]\(https://github.com/\1/tree/([0-9a-f]{40})\)", line)
+        entry = re.match(r"- `([\w./-]+)`(?: |$)", line)
+        if link:
+            paths = []
+            groups.append((link[1], link[2], paths))
+        elif entry and groups:
+            paths.append(entry[1])
+        else:
+            raise ValueError(f"invalid source: {line}")
+    if any(not paths for _, _, paths in groups):
+        raise ValueError("each repository needs at least one source path")
+    return groups
+
+
+def compare(repo, groups):
+    with TemporaryDirectory() as directory:
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=directory, text=True)
+
+        git("init", "--bare", "--quiet")
+        url = f"https://github.com/{repo}.git"
+        git("fetch", "--quiet", "--depth=1", "--no-tags", url, "HEAD")
+        head = git("rev-parse", "FETCH_HEAD").strip()
+        previous = {sha for _, sha, _ in groups} - {head}
+        if previous:
+            git("fetch", "--quiet", "--depth=1", "--no-tags", url, *sorted(previous))
+        print(f"{repo} at {head}")
+        for name, sha, paths in groups:
+            for path in paths:
+                git("cat-file", "-e", f"{sha}:{path}")
+            patch = git("diff", "--no-color", "--no-ext-diff", "--no-textconv", sha, head, "--", *paths)
+            if patch:
+                print(f"\n{name} since {sha}\n{patch}")
+            else:
+                print(f"  {name}: unchanged")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("skills", nargs="*", help="local skill names (default: all)")
+    args = parser.parse_args()
+    names = {p.parent.name for p in COLLECTION.glob("*/SKILL.md")}
+    selected = set(args.skills) or names
+    if not names or selected - names:
+        parser.error(f"available skills: {', '.join(sorted(names))}")
+
+    failed = False
+    repos = {}
+    for name in sorted(selected):
+        try:
+            for repo, sha, paths in sources(name):
+                repos.setdefault(repo, []).append((name, sha, paths))
+        except (OSError, ValueError) as error:
+            print(f"{name}: cannot read source map: {error}", file=sys.stderr)
+            failed = True
+    for repo, groups in repos.items():
+        try:
+            compare(repo, groups)
+        except (OSError, subprocess.CalledProcessError) as error:
+            print(f"{repo}: comparison incomplete: {error}", file=sys.stderr)
+            failed = True
+    return int(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

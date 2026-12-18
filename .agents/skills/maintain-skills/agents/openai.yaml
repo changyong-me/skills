@@ -1,0 +1,5 @@
+interface:
+  display_name: "Maintain Skills"
+  short_description: "Review upstream changes and adapt the ones that improve this repository's skills"
+policy:
+  allow_implicit_invocation: false
