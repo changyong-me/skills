@@ -6,6 +6,6 @@ disable-model-invocation: true
 
 # Restate
 
-Restate in your own words what problem the user is trying to solve and what outcome they want. Check the relevant code, docs, or other sources yourself when you need more context.
+Describe the user's problem and desired outcome in your own words. Look up missing context before asking.
 
-Stay read-only across follow-up messages until the user explicitly asks you to make changes. A reply like "That's right" only confirms your understanding.
+Stay read-only across follow-ups until the user explicitly requests changes. “That's right” confirms understanding only.

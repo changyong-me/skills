@@ -13,6 +13,8 @@
 
 ## Overrides
 
+Consult `architecture` for module boundary changes. Use the project's `verify-<app>` skill to reproduce and verify covered fixes.
+
 Run one editing cleanup pass outside the read-only review budget. Leave repository-wide instruction audits to `improve-codebase`.
 
 The lead decides which findings to fix. Reopen rejected findings only with new evidence. Preserve the `Clean` and `Escalate` outcomes that `autopilot` uses to decide whether to publish.

@@ -5,63 +5,49 @@ description: Clean up a diff and review it for bugs. Use when hardening a change
 
 # Review loop
 
-Clean up the diff once. Then have one reviewer check the change for bugs. You decide which findings to fix and verify the result.
+Allow up to three review rounds after cleanup, or five on request or for security, authentication, permissions, data loss or concurrency.
 
-## Budget
+## Set scope
 
-Allow up to three review rounds after cleanup. Raise the limit to five if the user asks or the change involves security, authentication, permissions, data loss, or concurrency.
+Run `git status --short`. Include relevant untracked files and exclude unrelated work. If paths can't separate them, stop and ask.
 
-## Running each pass
+Use one base and diff command throughout. Choose the PR merge base, `git merge-base HEAD origin/<default-branch>`, a requested ref or `HEAD` for uncommitted changes only. Confirm there's a diff.
 
-Use `tech-writing` for task briefs. Start a fresh subagent for cleanup and for each review round. Give it the linked brief, repository path, base SHA, diff command, untracked files in scope, intent, exclusions, and current check results. Tell it not to commit, push, change the PR, or start subagents.
+State intent and exclusions in one or two sentences. Run covering checks, fix new failures and record the baseline, missing checks and existing failures.
 
-Wait without polling or editing the scoped files. On a timeout, error, or empty reply, cancel the agent and confirm it stopped. Check for partial edits before retrying the same pass with the current log.
+## Each pass
 
-After cleanup and each review round, commit the fixes from that pass once checks show no new failures against the baseline. Leave them uncommitted if you're reviewing only uncommitted changes or the user asked you not to commit.
+Use `tech-writing` to brief a fresh subagent for cleanup and each review round. Supply the linked brief, repo path, base SHA, diff command, scoped untracked files, intent, exclusions and check results. Forbid commits, pushes, PR changes and further delegation.
 
-## 1. Set the scope
+Wait without polling or editing scoped files. On timeout, error or empty reply, cancel, confirm termination and check for partial edits before retrying with the current log.
 
-Run `git status --short`. Exclude unrelated changes. If you can't separate them by path, stop and ask.
+After each pass, commit its fixes once checks show no new failures against baseline. Skip commits if reviewing only uncommitted work or asked not to commit.
 
-Pick a base commit and reuse the same diff command throughout. Use the PR's merge base, `git merge-base HEAD origin/<default-branch>`, a user-specified ref, or `HEAD` for uncommitted changes only. Include untracked files in scope and confirm there's a change to review.
+## Clean up once
 
-State the intent and what's out of scope in one or two sentences. Run covering checks and fix failures introduced by the change. Record the baseline, including any missing checks and pre-existing failures.
+Save the scoped diff before the [cleanup agent](references/deslop.md) edits. Compare against it, retain justified in-scope edits and rerun affected checks. Fix regressions and recheck. Refresh the diff.
 
-## 2. Deslop
+## Review
 
-Capture the scoped diff, then have the [cleanup agent](references/deslop.md) edit the files directly. Run cleanup once, before the first review.
+Start one [read-only reviewer](references/review.md) per round. The first round covers the full cleaned diff. Track ID, severity, status and evidence per finding.
 
-Compare the result with the pre-cleanup diff. Keep only justified changes in scope and rerun the affected checks. If cleanup introduced a regression, fix it and rerun the checks. Refresh the diff before handing it to the reviewer.
+Trace failures from real callers or supported uses. Decide [severity](references/review.md#severity) yourself.
 
-## 3. Review
+- **Fix** verified in-scope `critical` and `major` issues. Prefer deletion or narrowing over guards, locks, caches or options. Consult `architecture` for changes to data models, APIs, module boundaries or state ownership.
+- **Reject** unsupported claims with code, test or command evidence.
+- **Decline** minor or unrelated suggestions with a one-line reason.
 
-Start one [read-only reviewer](references/review.md). The first round covers the full cleaned diff. Track each finding by ID, severity, status, and evidence.
+Before the first review fix, record `git diff --shortstat <base>`. Compare after every fix. On substantial growth, stop immediately, show the size change and wait for user approval.
 
-## 4. Answer findings
+Use the project's `verify-<app>` skill to reproduce and verify fixes for behavior it covers. Otherwise prove the fix by reproduction, temporary test or runtime check. Remove temporary tests. Keep a permanent test only if it meets repo standards and catches a realistic regression existing tests miss.
 
-Trace each reported failure from a real caller or supported use case. Judge [severity](references/review.md#severity) yourself.
+Update the log, trim excess and rerun covering checks on the final diff.
 
-- **Fix** verified `critical` and `major` issues in scope. Prefer deleting or narrowing code over adding guards, locks, caches, or options. Use `architecture` for changes to the data model, API, or ownership of state.
-- **Reject** unsupported claims with evidence from the code, a test, or command output.
-- **Decline** minor or out-of-scope suggestions. Record the reason in one line.
+## Repeat or finish
 
-Prove each behavioral fix with a reproduction, temporary test, or runtime check. Keep a permanent test only if it meets the repo's testing standards and catches a realistic regression that existing checks miss. Remove temporary tests.
+Repeat for open `critical` or `major` findings or implementation changes since review. Trimming redundant tests or changing comments, docs or formatting alone doesn't count. Within budget, send the log, current diff against the same base and changes since review keyed by finding ID.
 
-Record the scoped diff size with `git diff --shortstat <base>` before the first review fix. After each fix, compare the current size with that baseline. If the diff has grown substantially, stop immediately. Show the user the size change and wait for approval to continue.
+- **Clean** requires no further round, no new check failures and no unresolved material concerns. Only then push if asked to push, ship or update a PR.
+- **Escalate** if a material concern cannot be resolved or another round would exceed the budget. Show evidence and the decision needed.
 
-Update the log, trim unnecessary changes, and rerun covering checks on the final diff.
-
-## 5. Decide whether to review again
-
-Run another round if a `critical` or `major` finding remains open or the implementation changed since the last review. Trimming redundant tests or editing comments, docs, or formatting alone doesn't trigger a round.
-
-If a round is needed and budget remains, return to step 3. Include the log, the current diff against the same base, and the changes since the last review with the IDs they address.
-
-## 6. Stop and report
-
-- **Clean** means no further round is needed, checks show no new failures against the baseline, and you have no unresolved material concerns.
-- **Escalate** if you can't resolve a material concern or need another round after exhausting the budget. Show the evidence and explain what the user needs to decide.
-
-Push only after a clean review and only if the user asked to push, ship, or update a PR.
-
-Report the cleanup, review rounds, diff size before and after, and push status. Include the number of comments and suppressions removed, the exceptions that justified keeping others, and any unenforced constraints and their risks. List the fixes and explain rejected or declined findings.
+Report cleanup, rounds, before and after diff sizes, push status, fixes and reasons for rejections or declines. Count removed comments and suppressions, justify exceptions and identify unenforced constraints and risks.

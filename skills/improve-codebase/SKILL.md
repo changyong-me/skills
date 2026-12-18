@@ -6,34 +6,19 @@ disable-model-invocation: true
 
 # Improve codebase
 
-An agent working in one file will often copy the nearest example. Make that example safe to follow, and make it hard to get the change wrong elsewhere in the repo.
+## Investigate
 
-## 1. Investigate
+Use `tech-writing` to brief two parallel read-only reviewers. Give each the repo path, scope (defaulting to the whole repo) and only its linked section.
 
-Use `tech-writing` for task briefs. Start two read-only reviewers in parallel. Give each one the repository path, scope, and only the linked section of its reference. Cover the whole repo unless the user narrows the scope.
+- [Find recurring mistakes](references/recurring-mistakes.md#find-the-pattern).
+- [Review agent instructions](references/agent-docs.md#review-each-claim).
 
-- [Recurring mistakes](references/recurring-mistakes.md#find-the-pattern) identifies the code that makes past mistakes easy to repeat.
-- [Agent docs](references/agent-docs.md#review-each-claim) lists every file agents use for guidance and classifies each instruction.
+Request files, symbols, evidence, minimal fixes and coverage gaps. After both report, verify findings against current code and callers. Group supported findings by root cause. For audits, report and stop.
 
-Ask each reviewer to identify the affected files and symbols, show the evidence for each finding, and suggest the smallest fix. Have them say what they couldn't check. You handle the edits and verification after both report back.
+## Fix and verify
 
-## 2. Decide what to fix
+Handle edits and verification yourself, most common causes first. Use `architecture` to [prevent recurrence](references/recurring-mistakes.md#prevent-a-repeat) through data models, APIs, module boundaries or state ownership. Otherwise try types, lint or CI, then behavioral tests. [Revise agent instructions](references/agent-docs.md#revise-the-instructions) to keep only judgment calls.
 
-Check each finding against the current code and its callers. Reject claims the evidence doesn't support. Group findings by root cause.
+Verify existing behavior with the same command locally and in CI. Use the project's `verify-<app>` skill when it covers the affected behavior. If committing, use one commit per cause.
 
-If the user only asked for an audit, report the findings and stop here.
-
-## 3. Fix and verify
-
-Fix the most common structural problems first. Use `architecture` to decide whether a change to the data model, API, or ownership of state can [prevent a repeat](references/recurring-mistakes.md#prevent-a-repeat). Otherwise try types, then a lint rule or CI check, then a behavioral test. Reserve written instructions for decisions that still need judgment.
-
-[Revise the agent instructions](references/agent-docs.md#revise-the-instructions) to remove duplicates and replace enforceable rules with code or checks.
-
-Verify that each fix preserves existing behavior. Use the same command locally and in CI. When committing, make one commit per root cause.
-
-## 4. Report
-
-- Explain what kept going wrong, how you know, and how the change prevents it. If a simpler structural fix wouldn't work, explain why.
-- Summarize which instructions you deleted, what the repo now enforces, and what still needs judgment.
-
-Include verification results, unenforced constraints, and anything you couldn't check or resolve.
+Report causes, evidence, prevention and why simpler fixes fell short. Include deleted instructions, automated checks, remaining judgment calls, verification results and unresolved or unchecked risks.

@@ -6,56 +6,37 @@ disable-model-invocation: true
 
 # Autopilot
 
-Take the user's change through implementation, verification, and review. Leave the PR open and ready for the user to merge.
+Design and verify the change. Delegate all implementation, including fixes during `review-loop` and `pull-request`. Assign only fixes you approve.
 
-You design the change and verify the result. Delegate all implementation work to subagents, including fixes during `review-loop` and `pull-request`. You have the final say on what to fix. Pass only the findings you accept to the implementer.
+Start with one implementer per feature or migration. Split only substantial work that saves time, can be built and verified independently and shares no write targets.
 
-Start with one implementer per feature or migration. Would splitting the work actually save time? If so, split off only substantial pieces that can be built and verified independently without writing to the same files or shared resources.
-
-Use `tech-writing` for task briefs. Start a fresh subagent for each new assignment, round of fixes, or retry. Resume a subagent only when the work depends on state that's hard to transfer, such as a running process or uncommitted changes in its checkout.
+Use `tech-writing` for briefs. Start fresh subagents for new assignments, fixes and retries. Resume only for hard-to-transfer state such as a running process or uncommitted work.
 
 ## Permissions
 
-You can run the tests you need to verify the change, including running the app and using a browser or simulator.
+Run tests, including app, browser or simulator checks. You may create a task branch and worktree, commit, push, rebase and resolve conflicts on that branch, open or update the PR and reply to reviews. Use `--force-with-lease` only on the rebased task branch.
 
-You can create a branch and worktree for the task, commit, push, rebase, and resolve conflicts on that branch. Use `--force-with-lease` only on the task branch after a rebase. You can open or update the PR and reply to reviews.
+Leave merging to the user. Neither you nor subagents may merge, enable auto-merge, queue the PR, push to the default branch or bypass protections.
 
-Never merge, enable auto-merge, enter a merge queue, push to the default branch, or bypass branch protections. These limits apply to every subagent.
+On existing PRs, disable auto-merge and dequeue before starting. Recheck both before every push and report changes. If you cannot prevent automatic merging, report the blocker and stop.
 
-For an existing PR, disable auto-merge and remove it from any merge queue before starting work. Recheck both before each push and report any changes you make. If you can't prevent an automatic merge, stop and report the blocker.
+## Delivery
 
-## Workflow
+1. Trace affected code, delegating investigation as needed. Use `architecture` for data models, APIs, module boundaries or state ownership. Create or reuse a dedicated branch and worktree before edits.
+2. Delegate the smallest sufficient change. Require each implementer to verify their work. When the project's `verify-<app>` skill covers the affected behavior, direct them to use it. Inspect the combined diff and their evidence. Drop ineffective edits without weakening verification.
+3. Run `review-loop` on the combined diff. Verify fixes before another round. Proceed only on `Clean`. On `Escalate`, report the concern and stop.
+4. Rebase onto the latest target and recheck affected behavior after rebasing or resolving conflicts. Use `pull-request` to open or update the PR and monitor CI and reviews.
 
-### 1. Implement and verify
+## Handoff
 
-Trace the affected code, delegating investigation as needed. Use `architecture` for decisions about data models, APIs, module boundaries, or state ownership. Before editing, create or reuse a dedicated branch and worktree for this task.
+If merged or closed, report and stop. Confirm automatic merging is off and verification and review cover the final diff. Check the latest commit against `pull-request` readiness criteria.
 
-Delegate the smallest change that meets the user's goal and have each implementer verify the behavior. Inspect the combined diff and the evidence from each implementer. Discard ineffective changes and never relax the verification criteria to declare success.
+Report **Ready to merge** if all pass, **Waiting for required approval** if only human approval remains, or **Blocked** if help is needed. For blockers, include attempts and what would unblock progress.
 
-### 2. Review
+Include the PR link, head SHA, verification, review results, key decisions and remaining risks.
 
-Run `review-loop` on the combined diff. Verify the delegated fixes before deciding whether to start another round. Proceed only on `Clean`. On `Escalate`, report the unresolved concern and stop.
+## When to ask
 
-### 3. Open and babysit
+Resolve technical questions from code or a focused experiment. Ask with evidence and a recommendation if ambiguity affects the outcome, the user must make a product decision or you cannot verify or proceed on your own.
 
-Rebase onto the latest target branch before publishing. Recheck any behavior affected by the rebase or conflict resolution.
-
-Use `pull-request` to open or update the PR and babysit it through CI and review.
-
-### 4. Handoff
-
-If the PR has already merged or closed, report that outcome and stop. Otherwise, confirm it can't merge automatically.
-
-Confirm that verification and review cover the final diff. Check the PR's latest commit against the merge readiness criteria in `pull-request`.
-
-- **Ready to merge** means the PR meets all readiness criteria.
-- **Waiting for required approval** means only human approval remains.
-- **Blocked** means you can't reach readiness without help. Explain what you tried and what would unblock the work.
-
-Include the PR link and the SHA of its latest commit. Explain how you verified the change, what came out of the review, which decisions mattered most, and what risks remain.
-
-## When to involve the user
-
-Resolve technical questions from the code or a focused experiment. Ask when ambiguity changes the outcome, a product decision needs the user's judgment, or you can't verify the change or clear a blocker yourself. Include the relevant evidence and your recommendation.
-
-Ask before you go beyond what the user authorized. This includes making changes in production, deleting data, closing a PR, or modifying unrelated branches.
+Ask before exceeding authorization, including production changes, data deletion, closing PRs or modifying unrelated branches.

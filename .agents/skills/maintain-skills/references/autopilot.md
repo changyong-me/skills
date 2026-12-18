@@ -12,6 +12,8 @@
 
 ## Overrides
 
+Have implementers use the project's `verify-<app>` skill for covered behavior.
+
 The lead selects fixes and delegates all implementation, including review fixes. Split work only when independent writes make parallel work worthwhile.
 
 Require a clean `review-loop` before publishing through `pull-request`. A question about the diff alone does not authorize changing the PR title or draft status.

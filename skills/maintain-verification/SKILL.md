@@ -6,48 +6,36 @@ disable-model-invocation: true
 
 # Maintain a verification skill
 
-Check every mapped feature against the source and try it in the running app. A keyboard shortcut can look right in the code and still do nothing in the app because the browser intercepts it first.
+Edit only the verification skill's directory. Keep working notes outside the repo. Report product regressions without changing expected behavior.
 
-Only edit the verification skill's own directory. If a feature has stopped working, report the regression and leave the expected behavior in the map.
+## Find the map
 
-## 1. Find the feature map
+Find the project skill with launch and control instructions and a feature index. Ask if several match and the target is unclear. If none exists, recommend `create-verification` and stop.
 
-Look for a project skill with instructions for launching and controlling the app and an index of user-facing features. If several match and the target is unclear, ask which one to maintain. If none exists, point the user to `create-verification` and stop.
+Reconcile `features/README.md` with adjacent files. Fix missing, duplicate or stale entries and broken links.
 
-Compare `features/README.md` with the files beside it. Fix missing, duplicate, or stale entries and broken links. Keep working notes outside the repo.
+## Check the source
 
-## 2. Check the source
+Use `tech-writing` to brief parallel reviewers, one per feature file. Have each trace user actions without edits or app runs. Request source entry points, short reproduction steps and discrepancies.
 
-Use `tech-writing` for task briefs. Start one reviewer per feature file in parallel. Each reviewer traces the feature through the source without editing files or running the app.
+After all report, spot-check discrepancies. Search recent changes for unmapped features and trace their entry points before adding them. Group checks by shared app state.
 
-Ask each reviewer what a user can do and how you could try it in a few steps. Have them cite the entry points in the source and show where the map differs, if at all.
+## Try every feature
 
-Once you have a summary for every feature file, spot-check the discrepancies reviewers found. Group checks that can share the same app state.
+Follow Launch and exercise every feature yourself, even when the source matches. Run checks serially on persistent servers or UIs. Isolate each short-lived CLI attempt.
 
-What if a new feature never made it into the map? Look through recent changes for missing features and trace each one to its entry point in the source before adding it.
+Run the read-only health check before first use, on every fresh session and after failures. Fix stale checks and retry once, restarting only affected components. Reset or relaunch a stuck interface even if the process looks healthy.
 
-## 3. Try every feature
+Capture actions and results as instructed. For unreachable features, record the attempted path and missing prerequisite. Add missing prerequisites to the map. Count only exercised paths.
 
-Even if the source matches the map, exercise each feature at least once yourself. Follow the skill's Launch instructions. Run checks one at a time on a long-lived server or UI. For a short-lived CLI, use a fresh isolated session for each attempt.
+Clean up failed attempts even after hangs or crashes. On shared instances remove only this attempt's changes. Check evidence at its documented path after every cleanup.
 
-Run the skill's read-only health check before the first interaction, on every fresh session, and after a failed attempt. If the process looks healthy but the interface is stuck, reset it to a known state or relaunch it. If the health check itself is out of date, fix it and retry once. Restart only what the fix invalidated.
+## Correct and report
 
-Capture the action and its result using the skill's evidence instructions. If you can't reach a feature, record the path you tried and the specific prerequisite you lack, such as an entitlement or a supported OS. Add any missing prerequisite to the map. Only claim coverage for paths you exercised.
+Use `tech-writing` to fix instructions and add missing journeys. If the app works but the skill fails, repair steps or scripts and retry. Make helpers executable and document usage in the skill body.
 
-Clean up after failed attempts even if the app hangs or exits. On a shared instance, remove only what the attempt left behind. After every cleanup, check that the evidence still exists at the documented location.
+After the last check, even if blocked, stop instances you started and remove temporary state. Report covered and unreachable paths, product issues and one outcome.
 
-## 4. Fix the skill
-
-Use `tech-writing` to correct inaccurate instructions and add missing user paths. If a feature works but the skill can't drive it, fix the steps or scripts and try the feature again. Make each helper executable and show how to run it in the skill body.
-
-Once you've verified the last correction, stop any instances you started and remove temporary state. Run this final cleanup even if you're blocked, and confirm the evidence survived.
-
-## 5. Report the outcome
-
-Summarize what you covered, which paths you couldn't reach, and any product issues you found. Give one outcome for the run.
-
-- **Clean** means you checked every feature in the source and the app and the skill needs no corrections. Don't create a branch.
-- **Changed** means you completed the same checks and verified the corrections.
-- **Blocked** means you couldn't finish coverage or safely publish the corrections. Explain what prevented you from finishing.
-
-Only open a PR for a changed run. Reread every changed file, then use `pull-request` to open one PR with just the skill changes. Include the link in your report.
+- **Clean** requires full source and app coverage with no corrections. Skip branch creation.
+- **Changed** requires the same coverage and verified corrections. Only then reread changed files and use `pull-request` to open one skill-only PR. Include its link.
+- **Blocked** means coverage or safe publication failed. Explain why.

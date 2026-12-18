@@ -2,18 +2,14 @@
 
 ## Find the pattern
 
-Read recent commits, reverts, review comments, agent instructions, and comments explaining workarounds. Group mistakes by what allowed them to happen. Count a mistake as recurring once you can point to two separate occurrences.
+Search recent commits, reverts, reviews, agent instructions and workaround comments for two or more incidents with the same cause.
 
-Trace each pattern back to the current code. Look for competing owners of the same state, lists kept in sync by hand, and obsolete paths someone might copy. Show how the mistake can still happen. Check whether an existing type, lint rule, or test should already catch it and why it didn't.
-
-Look for tests that pass when the behavior breaks or fail when only the implementation changes. Name the regression each test misses or the implementation detail it depends on.
+Show how each mistake remains possible today and why existing types, lint or tests missed it. Look for competing state owners, hand-synced lists and obsolete examples. Identify tests by the regression they miss or the implementation detail they depend on.
 
 ## Prevent a repeat
 
-Give each piece of state one owner and each task one supported way to do it. Hide internal APIs so the wrong import fails. Replace lists that have to change together with a single source of truth. Check callers before removing obsolete paths and dead examples.
+Give state one owner, expose one supported path per task and hide internal APIs so wrong imports fail. Derive parallel lists from one source. Check callers before deleting obsolete paths or examples.
 
-Use types to rule out invalid states. If the mistake still compiles, add a lint rule or CI check whose error names the file, type, or function to use instead. When a violation is widespread, block new occurrences without forcing a repo-wide rewrite. Require human approval for each exception and record its reason and expiry date on the offending line.
+Rule out invalid states with types. If the mistake still compiles, make lint or CI errors name the correct file, type or function. For widespread violations, block new ones first. Require human approval per exception and record the reason and expiry on the offending line.
 
-Fix tests that depend on implementation details or miss the regression they cover. Remove them if they serve no purpose.
-
-Verify that each new check fails on a real past mistake and passes on the fix.
+Repair brittle or ineffective tests and delete useless ones. Prove each new check fails on a past mistake and passes on the fix.

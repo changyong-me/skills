@@ -1,30 +1,27 @@
 # Writing a pull request
 
-Use the `tech-writing` skill for the prose.
+Use `tech-writing` and project vocabulary. Match recent merged titles and name the outcome, e.g. “Keep unsent replies when switching threads”.
 
-Check recent merged PRs for the repository's title convention. Name the outcome a reviewer would care about. “Keep unsent replies when switching threads” tells them more than “Refactor the reply editor”.
-
-Follow the repository's PR template when it has one. Otherwise use the three headings below. Write in the project's vocabulary and skip the preamble.
-
-Aim for a description a reviewer can read in under a minute. Link to detailed logs and reports.
+If the repository has a PR template, follow it and apply the guidance below where it fits.
 
 ## Summary
 
-Lead with the problem and how the change solves it. Leave the file-by-file walkthrough to the diff.
+Lead with the problem and solution. Leave file details to the diff. Place the smallest useful visual next to the point it explains.
 
-Pick the smallest visual that makes the change clear.
-
-- Show logic or state changes with pseudocode.
-- Show runtime behavior with a call tree.
-- Show UI structure with a component tree.
-- Use a shallow directory tree only when the change is about how the codebase is organized.
-- Show interactions between systems with a Mermaid diagram.
-- Use a diff sketch when the surrounding structure already exists.
+- Pseudocode for logic or state.
+- Call tree for runtime behavior.
+- Component tree for UI structure.
+- Shallow directory tree only for repo layout changes.
+- Mermaid for system interactions.
+- Diff sketch for changes within existing structure.
+- Full code block when most of it is new, omissions would hide ownership or execution order, or readers need a copyable example.
 
 ## Evidence
 
-Show the same case before and after the change. For a visual change, use paired screenshots. For a behavior change, show the relevant test result or command output. If you could only verify one side, say which one you observed and what remains unverified.
+Compare the same case before and after the change. Pair screenshots for visual changes. For behavior, show test results or command output. If a regression test failed before and passed after, show the test in pseudocode. State which side you couldn't verify, if any.
 
 ## Merge danger
 
-Who could be affected if this goes wrong? Explain what a revert would undo and what would survive it. For example, reverting the editor can stop new drafts from being saved while leaving existing drafts on disk.
+Call a change a one-way door if it's hard or impossible to reverse and a two-way door if rollback is cheap. Explain what a revert undoes and what persists.
+
+Summarize the blast radius in one word, then identify which users or systems could be affected and how.
