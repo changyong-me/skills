@@ -12,8 +12,6 @@
 
 ## Overrides
 
-Have implementers use the project's `verify-<app>` skill for covered behavior.
+Where `full-stop` goes straight from verification to publication, require a `Clean` result from `review-loop` because we don't use PR review bots.
 
-The lead selects fixes and delegates all implementation, including review fixes. Split work only when independent writes make parallel work worthwhile.
-
-Require a clean `review-loop` before publishing through `pull-request`. A question about the diff alone does not authorize changing the PR title or draft status.
+Skip `full-stop`'s automatic switch to draft and `WIP:` when the user questions the diff.

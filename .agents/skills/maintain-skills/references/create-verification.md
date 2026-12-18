@@ -8,4 +8,4 @@
 
 ## Overrides
 
-Use the target project's skill directory and include `agents/openai.yaml`. Keep the standalone Git example so both a match and a miss are reproducible without a sample app. Point the user to `maintain-verification` for upkeep.
+Replace the fixed `.cursor/skills/` path with the project's local skill directory.

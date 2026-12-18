@@ -7,4 +7,4 @@
 
 ## Overrides
 
-Stop at the recommendation and scratch path. Omit the handoff to production implementation.
+Omit the handoff to `Feature` or `architect` for production implementation.

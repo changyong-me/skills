@@ -21,4 +21,4 @@
 
 ## Overrides
 
-Keep the guidance language-neutral. Leave implementation and delegation to the caller, even when comparing two designs.
+Generalize the TypeScript nonempty list example across languages. Leave delegation to the caller even where `architect` requires an arena for large or contested designs.

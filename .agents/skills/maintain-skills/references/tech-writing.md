@@ -13,6 +13,4 @@
 
 ## Overrides
 
-Keep agent-only guidance in references. Preserve equivalent invocation settings across clients.
-
-Adapt briefs to short assignments as well as issues and PRs. Omit tracker states and fixed comment templates so each artifact can use its own format.
+Adapt `AGENT-BRIEF.md` to the destination's format. Drop the fixed comment template and `ready-for-agent` workflow.

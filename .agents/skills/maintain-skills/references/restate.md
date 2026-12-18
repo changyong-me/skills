@@ -10,4 +10,4 @@
 
 ## Overrides
 
-Skip the interview. Confirmation of the summary leaves follow-ups read-only until the user requests changes.
+Skip the interview rounds required by `grilling`.

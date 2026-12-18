@@ -17,9 +17,11 @@ def sources(name):
     path = SKILL / "references" / f"{name}.md"
     text = path.read_text(encoding="utf-8")
     _, _, body = text.partition("\n## Sources\n")
-    section, _, overrides = body.partition("\n## Overrides\n")
-    if not section.strip() or not overrides.strip():
-        raise ValueError("expected Sources and Overrides sections")
+    section, heading, overrides = body.partition("\n## Overrides\n")
+    if not section.strip():
+        raise ValueError("expected a nonempty Sources section")
+    if heading and not overrides.strip():
+        raise ValueError("omit Overrides when there are no overrides")
 
     groups = []
     for line in section.splitlines():

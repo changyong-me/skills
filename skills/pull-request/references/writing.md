@@ -1,8 +1,8 @@
 # Writing a pull request
 
-Use `tech-writing` and project vocabulary. Match recent merged titles and name the outcome, e.g. “Keep unsent replies when switching threads”.
+Use `tech-writing` and project vocabulary. Title the PR by outcome, matching recently merged PRs.
 
-If the repository has a PR template, follow it and apply the guidance below where it fits.
+The repository's PR template takes precedence over the guidance below.
 
 ## Summary
 
@@ -18,7 +18,7 @@ Lead with the problem and solution. Leave file details to the diff. Place the sm
 
 ## Evidence
 
-Compare the same case before and after the change. Pair screenshots for visual changes. For behavior, show test results or command output. If a regression test failed before and passed after, show the test in pseudocode. State which side you couldn't verify, if any.
+Compare the same case before and after. Pair screenshots for visual changes. For behavior, show test results or command output. If a test failed before and passed after, include its pseudocode. Identify any unverified side.
 
 ## Merge danger
 
