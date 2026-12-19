@@ -2,20 +2,13 @@
 
 Personal collection of agent skills for software engineering, workflow orchestration, and codebase maintenance.
 
-## Installation
+## Categories
 
-**Codex plugin**
-
-```sh
-codex plugin marketplace add changyong-me/skills
-codex plugin add changyong-skills@changyong
-```
-
-**Individual skills**
-
-```sh
-npx skills add changyong-me/skills
-```
+| Category | Purpose | Skills |
+| --- | --- | --- |
+| [Engineering](skills/engineering/) | Design software, write technical docs, review changes, and manage pull requests. | [architecture](skills/engineering/architecture/SKILL.md), [tech-writing](skills/engineering/tech-writing/SKILL.md), [review-loop](skills/engineering/review-loop/SKILL.md), [pull-request](skills/engineering/pull-request/SKILL.md) |
+| [Workflow](skills/workflow/) | Clarify the goal, prototype a design, or take a change through to a merge-ready pull request. | [restate](skills/workflow/restate/SKILL.md), [prototype](skills/workflow/prototype/SKILL.md), [autopilot](skills/workflow/autopilot/SKILL.md) |
+| [Maintenance](skills/maintenance/) | Prevent recurring mistakes and keep project verification skills up to date. | [improve-codebase](skills/maintenance/improve-codebase/SKILL.md), [create-verification](skills/maintenance/create-verification/SKILL.md), [maintain-verification](skills/maintenance/maintain-verification/SKILL.md) |
 
 ## Approach
 

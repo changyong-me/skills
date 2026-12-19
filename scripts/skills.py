@@ -9,7 +9,8 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_ROOTS = (ROOT / "skills", ROOT / ".agents/skills")
+COLLECTION = ROOT / "skills"
+LOCAL = ROOT / ".agents/skills"
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -109,14 +110,23 @@ def main():
     check = parser.parse_args().command == "check"
     errors = []
     updates = {}
-    skills = [path for root in SKILL_ROOTS for path in sorted(root.rglob("SKILL.md"))]
-    if not any((ROOT / "skills").glob("*/SKILL.md")):
-        parser.error("no skills found under skills/<skill>/")
+    roots = (COLLECTION, LOCAL)
+    skills = [path for root in roots for path in sorted(root.rglob("SKILL.md"))]
+    if not any(COLLECTION.glob("*/*/SKILL.md")):
+        parser.error("no skills found under skills/<category>/<skill>/")
 
+    directories = set(COLLECTION.glob("*/*")) | set(LOCAL.glob("*"))
+    names = set()
     for path in skills:
-        if path.parent.parent not in SKILL_ROOTS:
-            errors.append(f"{path.relative_to(ROOT)}: expected <skill>/SKILL.md directly under a skill root")
+        if path.parent not in directories:
+            errors.append(
+                f"{path.relative_to(ROOT)}: expected skills/<category>/<skill>/SKILL.md "
+                "or .agents/skills/<skill>/SKILL.md"
+            )
             continue
+        if path.parent.name in names:
+            errors.append(f"{path.relative_to(ROOT)}: duplicate skill name {path.parent.name}")
+        names.add(path.parent.name)
         try:
             expected = render(path)
         except ValueError as error:
@@ -133,13 +143,13 @@ def main():
 
     if check:
         documents = sorted(ROOT.glob("*.md"))
-        for root in SKILL_ROOTS:
+        for root in roots:
             documents.extend(sorted(root.rglob("*.md")))
-            for directory in sorted(root.glob("*")):
-                if not directory.is_dir() or (directory / "SKILL.md").is_file():
-                    continue
-                if any(not p.name.startswith(".") for p in directory.iterdir()):
-                    errors.append(f"{directory.relative_to(ROOT)}: missing SKILL.md")
+        for directory in sorted(directories):
+            if not directory.is_dir() or (directory / "SKILL.md").is_file():
+                continue
+            if any(not p.name.startswith(".") for p in directory.iterdir()):
+                errors.append(f"{directory.relative_to(ROOT)}: missing SKILL.md")
         for path in documents:
             errors.extend(f"{path.relative_to(ROOT)}: {issue}" for issue in check_document(path))
 

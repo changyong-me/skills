@@ -68,7 +68,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skills", nargs="*", help="local skill names (default: all)")
     args = parser.parse_args()
-    names = {p.parent.name for p in COLLECTION.glob("*/SKILL.md")}
+    names = {p.parent.name for p in COLLECTION.glob("*/*/SKILL.md")}
     selected = set(args.skills) or names
     if not names or selected - names:
         parser.error(f"available skills: {', '.join(sorted(names))}")
