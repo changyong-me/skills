@@ -12,6 +12,6 @@
 
 ## Overrides
 
-Where `full-stop` goes straight from verification to publication, require a `Clean` result from `review-loop` because we don't use PR review bots.
+Where `full-stop` goes straight from verification to publication, require a `Clean` result from `review-loop` before committing and publishing verified changes because we don't use PR review bots.
 
 Skip `full-stop`'s automatic switch to draft and `WIP:` when the user questions the diff.

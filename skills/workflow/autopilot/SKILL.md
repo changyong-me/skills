@@ -19,7 +19,8 @@ Neither you nor subagents may merge, enable auto-merge, queue the PR, push to th
 2. Use `tech-writing` to brief one implementer per feature or migration. Split work only if independent changes with separate write targets save time. Resume an implementer only for hard-to-transfer state.
 3. Have implementers verify their changes, using the project's `verify-<app>` skill where applicable. Check the combined diff and evidence.
 4. Run `review-loop` on the combined diff. Proceed only on `Clean`. On `Escalate`, report the concern and stop.
-5. Rebase onto the latest target and recheck affected behavior. Use `pull-request` to publish and monitor CI and reviews.
+5. Commit verified changes in logical units. Rebase onto the latest target and recheck affected behavior.
+6. Use `pull-request` to publish and monitor CI and reviews.
 
 ## Handoff
 
