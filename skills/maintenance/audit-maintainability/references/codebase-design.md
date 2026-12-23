@@ -8,6 +8,7 @@ Read the relevant glossary and design decisions. Trace a real change from caller
 
 - Where must you visit several modules to understand one concept?
 - Which callers must know the same ordering constraints, error handling rules or state transitions?
+- Which decisions require coordinated edits across modules, tests and documentation? Trace the work even when every edit was correct.
 - Which changes to a module's internals force edits in its callers?
 - Which behaviors are hard to test through the interface callers use? What private details do tests depend on, and why?
 

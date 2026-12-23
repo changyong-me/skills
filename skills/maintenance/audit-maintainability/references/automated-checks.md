@@ -1,5 +1,11 @@
 # Automated checks
 
+## Identify what each check protects
+
+Look for checks that enforce the same rule. What failure can each catch on its own? Include the cost of keeping test helpers in sync with the behavior they simulate.
+
+When a check rejects an invalid state or call sequence, trace where the code allows it. Identify which inputs come from outside the system and which choices the interface gives callers.
+
 ## Trace what runs
 
 Trace lint, type checks and tests from local commands through hooks and CI. Report checks that never run automatically. List any configuration you couldn't inspect separately.

@@ -1,4 +1,4 @@
-# Engineering audit
+# Audit maintainability
 
 ## Sources
 
@@ -18,10 +18,10 @@
 
 ## Overrides
 
-Replace the single explorer in `improve-codebase-architecture` with exactly three parallel reviewers, one per area. Each reviewer lists relevant files and tracks progress across batches. The lead checks coverage and reasons for gaps, then returns unfinished work to the same reviewers until complete or blocked.
+Replace the single explorer in `improve-codebase-architecture` with three parallel reviewers. Report recommendations directly and skip the HTML report and follow-up interview.
 
-The lead reviews the full session, verifies findings and groups them by root cause. Treat avoidable maintenance work as a finding even when behavior is correct. Assess what removal would lose before proposing additions. Weigh ongoing maintenance cost alongside impact and likelihood of failure.
+Replace the default diff in `deslop` and `no-comments` with the full working tree. Recommend fixes without editing files or maintaining the `correct` rule table.
 
-Keep the audit read-only. Report recommendations instead of applying fixes, maintaining a rule table or editing skills. Review comments across the requested scope, beyond the current diff. Assess redundancy, enforcement and judgment independently for each claim. Skip blinded documentation experiments.
+Replace the exclusive categories in `no-prose` with separate assessments of redundancy, enforcement and judgment. Skip blinded ablation.
 
-Apply the same evaluation criteria to repository and session findings. Allow session findings to lead to design and check changes beyond the skills used in the session. Report candidates directly without requiring an HTML file or a follow-up design interview.
+Extend `reflect` beyond edits to skills used in the session. Include design and automated checks.

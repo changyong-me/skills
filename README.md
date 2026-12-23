@@ -8,7 +8,7 @@ Personal collection of agent skills for software engineering, workflow orchestra
 | --- | --- | --- |
 | [Engineering](skills/engineering/) | Design software, write technical docs, review changes, and manage pull requests. | [architecture](skills/engineering/architecture/SKILL.md), [tech-writing](skills/engineering/tech-writing/SKILL.md), [review-loop](skills/engineering/review-loop/SKILL.md), [pull-request](skills/engineering/pull-request/SKILL.md) |
 | [Workflow](skills/workflow/) | Clarify the goal, prototype a design, or take a change through to a merge-ready pull request. | [restate](skills/workflow/restate/SKILL.md), [prototype](skills/workflow/prototype/SKILL.md), [autopilot](skills/workflow/autopilot/SKILL.md) |
-| [Maintenance](skills/maintenance/) | Audit repositories and coding sessions, and keep project verification skills up to date. | [engineering-audit](skills/maintenance/engineering-audit/SKILL.md), [create-verification](skills/maintenance/create-verification/SKILL.md), [maintain-verification](skills/maintenance/maintain-verification/SKILL.md) |
+| [Maintenance](skills/maintenance/) | Audit repositories and coding sessions, and keep project verification skills up to date. | [audit-maintainability](skills/maintenance/audit-maintainability/SKILL.md), [create-verification](skills/maintenance/create-verification/SKILL.md), [maintain-verification](skills/maintenance/maintain-verification/SKILL.md) |
 
 ## Approach
 
