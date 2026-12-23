@@ -15,21 +15,21 @@ Use `tech-writing` to brief three reviewers, one per guide. Include the reposito
 - [Automated checks](references/automated-checks.md)
 - [Documentation](references/documentation.md)
 
-List the files to check for comments, suppressions and documentation. Ask reviewers to report what they inspected and skipped, even without findings.
-
-Have each reviewer look for complexity that current requirements don't justify. Request evidence and impact for each problem. Reserve recommendations for yourself.
+Ask each reviewer to look for defects and unnecessary complexity. Even when behavior is correct, identify avoidable work involved in understanding, changing or verifying it. Request evidence and impact for each problem. Reserve recommendations for yourself.
 
 For session audits, share the full available transcript as evidence only. Read it yourself for issues beyond individual assignments. Trace corrections, retries, costly tool calls, missing information and skipped checks.
 
-Run three read-only subagents in parallel with fresh contexts. Each handles large assignments in batches without further delegation.
+Run three read-only subagents in parallel with fresh contexts and no further delegation. Each reviewer lists relevant files, tracks progress across batches and reports coverage and blockers even without findings.
 
 ## Evaluate
 
-Compare the three reports with the file list. Verify findings against current behavior and group them by root cause.
+Check coverage against each guide. Return unfinished work to the same reviewer until the review is complete or blocked.
 
-Prefer deletion or simplification when it solves the problem without losing required behavior, safeguards or knowledge. Otherwise, choose the first option that addresses the cause.
+Verify findings against current behavior and group them by root cause. For each cause, ask which requirement justifies the complexity. What would break or be lost if you removed the feature, option, abstraction, check or instruction?
 
-1. Use `architecture` to assess whether design can prevent the mistake or types can rule out invalid states.
+Prefer removal or simplification when it resolves the cause and preserves required behavior, safeguards and knowledge. Otherwise, choose the first option that addresses the cause.
+
+1. Use `architecture` to assess whether a different design can reduce complexity, prevent mistakes or rule out invalid states.
 2. Consider a lint or CI check that names the fix, or a test that catches the failure.
 3. Use `tech-writing` for judgment calls. Keep operational and safety guidance until its replacement works.
 
@@ -37,6 +37,6 @@ Prefer deletion or simplification when it solves the problem without losing requ
 
 Recommend only changes worth their cost. If a proposal conflicts with a recorded decision, explain what warrants reopening it.
 
-Rank recommendations by impact and likelihood of recurrence. Explain the top priority. Give evidence and expected benefits for each recommendation.
+Rank recommendations by impact, likelihood of failure and ongoing maintenance cost. Explain why the top priority warrants action now. Give evidence and expected benefits for each recommendation.
 
 Report coverage gaps. If nothing warrants a change, say so and summarize what you checked.

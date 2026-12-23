@@ -18,7 +18,9 @@
 
 ## Overrides
 
-Replace the single explorer in `improve-codebase-architecture` with exactly three parallel reviewers, one per area. Each handles large scopes in batches. The lead reviews the full session, verifies findings, groups causes and recommends changes.
+Replace the single explorer in `improve-codebase-architecture` with exactly three parallel reviewers, one per area. Each reviewer lists relevant files and tracks progress across batches. The lead checks coverage and reasons for gaps, then returns unfinished work to the same reviewers until complete or blocked.
+
+The lead reviews the full session, verifies findings and groups them by root cause. Treat avoidable maintenance work as a finding even when behavior is correct. Assess what removal would lose before proposing additions. Weigh ongoing maintenance cost alongside impact and likelihood of failure.
 
 Keep the audit read-only. Report recommendations instead of applying fixes, maintaining a rule table or editing skills. Review comments across the requested scope, beyond the current diff. Assess redundancy, enforcement and judgment independently for each claim. Skip blinded documentation experiments.
 
