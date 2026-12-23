@@ -1,5 +1,3 @@
 interface:
   display_name: "Restate"
   short_description: "Restate the problem and goal without making changes"
-policy:
-  allow_implicit_invocation: false

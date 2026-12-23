@@ -1,7 +1,6 @@
 ---
 name: autopilot
-description: Take a change from implementation to a merge-ready PR.
-disable-model-invocation: true
+description: Take a change from implementation to a merge-ready PR. Use when the user says 'autopilot'.
 ---
 
 # Autopilot

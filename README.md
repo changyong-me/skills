@@ -10,6 +10,8 @@ Personal collection of agent skills for software engineering, workflow orchestra
 | [Workflow](skills/workflow/) | Clarify the goal, prototype a design, or take a change through to a merge-ready pull request. | [restate](skills/workflow/restate/SKILL.md), [prototype](skills/workflow/prototype/SKILL.md), [autopilot](skills/workflow/autopilot/SKILL.md) |
 | [Maintenance](skills/maintenance/) | Prevent recurring mistakes and keep project verification skills up to date. | [improve-codebase](skills/maintenance/improve-codebase/SKILL.md), [create-verification](skills/maintenance/create-verification/SKILL.md), [maintain-verification](skills/maintenance/maintain-verification/SKILL.md) |
 
+To run a workflow or maintenance skill, say its name with spaces, such as `restate` or `improve codebase`.
+
 ## Approach
 
 Skills in this repo draw from three complementary collections:

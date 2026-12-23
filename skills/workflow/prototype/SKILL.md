@@ -1,7 +1,6 @@
 ---
 name: prototype
-description: Build a throwaway prototype to settle a design question.
-disable-model-invocation: true
+description: Build a throwaway prototype to settle a design question. Use when the user says 'prototype'.
 ---
 
 # Prototype

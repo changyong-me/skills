@@ -1,7 +1,6 @@
 ---
 name: create-verification
-description: Create a project skill that verifies the app through real user actions.
-disable-model-invocation: true
+description: Create a project skill that verifies the app through real user actions. Use when the user says 'create verification'.
 ---
 
 # Create a verification skill

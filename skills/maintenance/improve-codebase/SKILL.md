@@ -1,7 +1,6 @@
 ---
 name: improve-codebase
-description: Prevent recurring mistakes and clean up agent instructions across the repo.
-disable-model-invocation: true
+description: Prevent recurring mistakes and clean up agent instructions across the repo. Use when the user says 'improve codebase'.
 ---
 
 # Improve codebase

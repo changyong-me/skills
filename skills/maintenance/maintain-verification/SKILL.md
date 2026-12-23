@@ -1,7 +1,6 @@
 ---
 name: maintain-verification
-description: Check a project's verification skill against the running app and update its feature map and scripts.
-disable-model-invocation: true
+description: Check a project's verification skill against the running app and update its feature map and scripts. Use when the user says 'maintain verification'.
 ---
 
 # Maintain a verification skill
