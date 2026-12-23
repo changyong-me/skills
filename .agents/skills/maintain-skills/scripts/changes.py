@@ -13,8 +13,7 @@ SKILL = Path(__file__).resolve().parents[1]
 COLLECTION = SKILL.parents[2] / "skills"
 
 
-def sources(name):
-    path = SKILL / "references" / f"{name}.md"
+def sources(path):
     text = path.read_text(encoding="utf-8")
     _, _, body = text.partition("\n## Sources\n")
     section, heading, overrides = body.partition("\n## Overrides\n")
@@ -68,7 +67,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skills", nargs="*", help="local skill names (default: all)")
     args = parser.parse_args()
-    names = {p.parent.name for p in COLLECTION.glob("*/*/SKILL.md")}
+    maps = {
+        p.parent.name: SKILL / "references" / p.parent.relative_to(COLLECTION).with_suffix(".md")
+        for p in COLLECTION.glob("*/*/SKILL.md")
+    }
+    names = maps.keys()
     selected = set(args.skills) or names
     if not names or selected - names:
         parser.error(f"available skills: {', '.join(sorted(names))}")
@@ -77,7 +80,7 @@ def main():
     repos = {}
     for name in sorted(selected):
         try:
-            for repo, sha, paths in sources(name):
+            for repo, sha, paths in sources(maps[name]):
                 repos.setdefault(repo, []).append((name, sha, paths))
         except (OSError, ValueError) as error:
             print(f"{name}: cannot read source map: {error}", file=sys.stderr)

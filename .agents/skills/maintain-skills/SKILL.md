@@ -14,7 +14,7 @@ From the repo root, run [the comparison script](scripts/changes.py). Omit names 
 python3 .agents/skills/maintain-skills/scripts/changes.py autopilot review-loop
 ```
 
-Each repository link in `references/<skill>.md` pins its last reviewed commit. For missing [maps](references/prototype.md), trace local history and review sources in full. Compare moved files with their replacements.
+Each [source map](references/workflow/prototype.md) follows the skill's path under `references/<category>/<skill>.md`. Each repository link pins its last reviewed commit. For missing maps, trace local history and review sources in full. Compare moved files with their replacements.
 
 Track a file only for a rule adopted directly and still used. Resolve overlaps from the original decision or diff. Shared topics and indirect links don't qualify.
 

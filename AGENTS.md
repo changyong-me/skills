@@ -4,7 +4,7 @@ Follow [tech-writing](skills/engineering/tech-writing/SKILL.md) when writing or 
 
 Keep skills portable across models and harnesses. Omit model IDs, model selection rules, and harness-specific tool names.
 
-When a skill's upstream sources or intentional overrides change, update its source map in `.agents/skills/maintain-skills/references/<skill>.md`.
+Keep a source map for each published skill in `.agents/skills/maintain-skills/references/<category>/<skill>.md`. Move it with the skill and update it when upstream sources or intentional overrides change.
 
 Run `python3 scripts/skills.py sync` after adding a skill or changing its metadata. Run `python3 scripts/skills.py check` after any skill change.
 

@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTION = ROOT / "skills"
 LOCAL = ROOT / ".agents/skills"
+SOURCE_MAPS = LOCAL / "maintain-skills/references"
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -112,7 +113,8 @@ def main():
     updates = {}
     roots = (COLLECTION, LOCAL)
     skills = [path for root in roots for path in sorted(root.rglob("SKILL.md"))]
-    if not any(COLLECTION.glob("*/*/SKILL.md")):
+    published = list(COLLECTION.glob("*/*/SKILL.md"))
+    if not published:
         parser.error("no skills found under skills/<category>/<skill>/")
 
     directories = set(COLLECTION.glob("*/*")) | set(LOCAL.glob("*"))
@@ -142,6 +144,16 @@ def main():
                 errors.append(f"{target.relative_to(ROOT)}: run python3 scripts/skills.py sync")
 
     if check:
+        expected_maps = {
+            SOURCE_MAPS / p.parent.relative_to(COLLECTION).with_suffix(".md")
+            for p in published
+        }
+        actual_maps = set(SOURCE_MAPS.rglob("*.md"))
+        for path in sorted(expected_maps - actual_maps):
+            errors.append(f"{path.relative_to(ROOT)}: missing source map")
+        for path in sorted(actual_maps - expected_maps):
+            errors.append(f"{path.relative_to(ROOT)}: no matching published skill")
+
         documents = sorted(ROOT.glob("*.md"))
         for root in roots:
             documents.extend(sorted(root.rglob("*.md")))
