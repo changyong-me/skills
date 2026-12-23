@@ -2,12 +2,12 @@
 
 ## Sources
 
-[mattpocock/skills](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b)
+[mattpocock/skills](https://github.com/mattpocock/skills/tree/9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280)
 - `skills/productivity/writing-for-agents/SKILL.md`
 - `skills/productivity/writing-for-agents/SKILL-MECHANICS.md`
 - `skills/engineering/triage/AGENT-BRIEF.md`
 
-[cursor/plugins](https://github.com/cursor/plugins/tree/afb86ec1a63782b2fbf7c7baa77753f5b232135d)
+[cursor/plugins](https://github.com/cursor/plugins/tree/48669ee2546d78385e7ef9373fa389050f03b910)
 - `pstack/skills/technical-writing/SKILL.md` Plain words and one name per concept.
 - `pstack/skills/unslop/SKILL.md` Claims that fit any project.
 

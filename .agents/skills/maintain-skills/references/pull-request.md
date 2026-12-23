@@ -7,7 +7,7 @@
 - `skills/babysit-pr/SKILL.md` Monitor CI and reviews. Pause for approval if review fixes substantially grow the diff.
 - `skills/full-send/SKILL.md` Verification, blockers, merge criteria, branch protections and queue completion.
 
-[mattpocock/skills](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b)
+[mattpocock/skills](https://github.com/mattpocock/skills/tree/9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280)
 - `skills/engineering/pr/SKILL.md` Visual choices, before-and-after evidence, reversibility and blast radius.
 
 ## Overrides

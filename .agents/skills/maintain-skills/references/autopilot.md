@@ -6,7 +6,7 @@
 - `skills/sol-loop/SKILL.md` Keyword invocation.
 - `skills/full-stop/SKILL.md` Implementation through PR monitoring, automatic merge prevention, and handoff.
 
-[cursor/plugins](https://github.com/cursor/plugins/tree/afb86ec1a63782b2fbf7c7baa77753f5b232135d)
+[cursor/plugins](https://github.com/cursor/plugins/tree/48669ee2546d78385e7ef9373fa389050f03b910)
 - `pstack/skills/poteto-mode/SKILL.md` When to resume a worker.
 - `pstack/skills/poteto-mode/playbooks/feature.md` Ownership and parallel work.
 - `pstack/skills/poteto-mode/playbooks/opening-a-pr.md` Worktree isolation.

@@ -2,7 +2,7 @@
 
 ## Sources
 
-[cursor/plugins](https://github.com/cursor/plugins/tree/afb86ec1a63782b2fbf7c7baa77753f5b232135d)
+[cursor/plugins](https://github.com/cursor/plugins/tree/48669ee2546d78385e7ef9373fa389050f03b910)
 - `pstack/skills/architect/SKILL.md` Compare two designs from the caller's perspective.
 - `pstack/skills/poteto-mode/SKILL.md` Trigger the comparison across function boundaries.
 - `pstack/skills/principle-laziness-protocol/SKILL.md` Move a decision repeated across callers into one module.
