@@ -6,9 +6,9 @@ Personal collection of agent skills for software engineering, workflow orchestra
 
 | Category | Purpose | Skills |
 | --- | --- | --- |
-| [Engineering](skills/engineering/) | Design software, write technical docs, review changes, and manage pull requests. | [architecture](skills/engineering/architecture/SKILL.md), [tech-writing](skills/engineering/tech-writing/SKILL.md), [review-loop](skills/engineering/review-loop/SKILL.md), [pull-request](skills/engineering/pull-request/SKILL.md) |
-| [Workflow](skills/workflow/) | Clarify the goal, prototype a design, or take a change through to a merge-ready pull request. | [restate](skills/workflow/restate/SKILL.md), [prototype](skills/workflow/prototype/SKILL.md), [autopilot](skills/workflow/autopilot/SKILL.md) |
-| [Maintenance](skills/maintenance/) | Audit repositories and coding sessions, and keep project verification skills up to date. | [audit-maintainability](skills/maintenance/audit-maintainability/SKILL.md), [create-verification](skills/maintenance/create-verification/SKILL.md), [maintain-verification](skills/maintenance/maintain-verification/SKILL.md) |
+| [Principles](skills/principles/) | Prevent mistakes through code design, catch remaining errors with deterministic checks, and document what requires judgment. | [codebase-design](skills/principles/codebase-design/SKILL.md), [deterministic-checks](skills/principles/deterministic-checks/SKILL.md), [documentation](skills/principles/documentation/SKILL.md) |
+| Development (planned) | Clarify goals, prototype designs, delegate work, and take changes through implementation and review. | `restate`, `prototype`, `delegation`, `autopilot`, `pull-request`, `review-loop` |
+| Maintenance (planned) | Audit repositories and coding sessions, and keep project verification skills up to date. | `audit-maintainability`, `create-verification`, `maintain-verification` |
 
 ## Approach
 

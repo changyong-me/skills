@@ -1,3 +1,0 @@
-interface:
-  display_name: "Audit Maintainability"
-  short_description: "Find and prioritize improvements to codebase design, automated checks and documentation"
