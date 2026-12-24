@@ -15,15 +15,20 @@ COLLECTION = SKILL.parents[2] / "skills"
 
 def sources(path):
     text = path.read_text(encoding="utf-8")
-    _, _, body = text.partition("\n## Sources\n")
-    section, heading, overrides = body.partition("\n## Overrides\n")
-    if not section.strip():
-        raise ValueError("expected a nonempty Sources section")
-    if heading and not overrides.strip():
-        raise ValueError("omit Overrides when there are no overrides")
+    sections = {}
+    for block in text.split("\n## ")[1:]:
+        heading, _, body = block.partition("\n")
+        if not body.strip():
+            raise ValueError(f"empty section: {heading}")
+        if heading in sections:
+            raise ValueError(f"duplicate section: {heading}")
+        sections[heading] = body
+    expected = ["Sources"] + [name for name in ("Overrides", "Additions") if name in sections]
+    if list(sections) != expected:
+        raise ValueError("expected Sources, then optional Overrides and Additions")
 
     groups = []
-    for line in section.splitlines():
+    for line in sections["Sources"].splitlines():
         if not line.strip():
             continue
         link = re.fullmatch(r"\[([\w.-]+/[\w.-]+)\]\(https://github.com/\1/tree/([0-9a-f]{40})\)", line)

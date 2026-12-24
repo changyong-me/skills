@@ -5,13 +5,15 @@ import json
 import re
 import sys
 from pathlib import Path
+from runpy import run_path
 from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTION = ROOT / "skills"
 LOCAL = ROOT / ".agents/skills"
-SOURCE_MAPS = LOCAL / "maintain-skills/references"
+MAINTENANCE = LOCAL / "maintain-skills"
+SOURCE_MAPS = MAINTENANCE / "references"
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -153,6 +155,12 @@ def main():
             errors.append(f"{path.relative_to(ROOT)}: missing source map")
         for path in sorted(actual_maps - expected_maps):
             errors.append(f"{path.relative_to(ROOT)}: no matching published skill")
+        read_sources = run_path(str(MAINTENANCE / "scripts/changes.py"))["sources"]
+        for path in sorted(expected_maps & actual_maps):
+            try:
+                read_sources(path)
+            except (OSError, ValueError) as error:
+                errors.append(f"{path.relative_to(ROOT)}: {error}")
 
         documents = sorted(ROOT.glob("*.md"))
         for root in roots:
