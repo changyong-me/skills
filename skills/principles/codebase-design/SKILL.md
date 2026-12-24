@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Design code that callers can use correctly with little context. Use when choosing data models, defining APIs or module boundaries, assigning state ownership, or rethinking recurring workarounds.
+description: Design code that callers can use correctly with little context. Use when choosing data models, defining APIs or module boundaries, assigning state ownership, simplifying control flow or rethinking recurring workarounds.
 ---
 
 # Codebase design
@@ -13,7 +13,11 @@ Give callers one supported way to perform each operation. Hide the internals tha
 
 Before writing code, sketch two distinct designs. Compare their types, signatures and module boundaries. Prefer the design where each piece of state has one owner and callers need fewer facts to use the API correctly.
 
-Inline wrappers that only forward calls. Keep a wrapper when it enforces a rule every caller would otherwise have to remember.
+## Simplify existing code
+
+Follow the conventions of nearby code that handles similar cases. Keep cleanup focused and preserve behavior unless you find a clear bug.
+
+Inline wrappers that only forward calls. Keep a wrapper when it enforces a rule every caller would otherwise have to remember. When nested branches obscure the main path, return early for cases that need no further work.
 
 ## Represent valid states
 
@@ -23,7 +27,9 @@ Choose a data structure that fits the most frequent reads and writes. Keep a sim
 - If several files repeat the same decision for each key, consider a shared lookup table.
 - If callers could swap two arguments of the same type, give each a distinct domain type.
 
-At a system boundary, parse external input into domain values and handle invalid input there. Derive types from the authoritative schema when one exists. Validate values when you construct them so the rest of the code can rely on those guarantees. Keep business rules in pure functions over domain values.
+Derive types from the authoritative schema when one exists. If a cast only silences a type error, narrow the value or fix the mismatch at its source.
+
+At a system boundary, parse external input into domain values and handle invalid input there. Validate values when you construct them. Inside the boundary, remove redundant guards and catch blocks for failures those checks already rule out. Keep business rules in pure functions over domain values.
 
 ## Decide which writes must be shared
 

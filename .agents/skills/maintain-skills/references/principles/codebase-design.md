@@ -18,6 +18,7 @@
 - `pstack/skills/principle-subtract-before-you-add/SKILL.md` Remove redundant paths before introducing a replacement.
 - `pstack/skills/blast-radius/SKILL.md` Trace consumers beyond symbol references, including stored and serialized data.
 - `pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md` Coordinate internal API removal only when callers can migrate together without breaking external consumers.
+- `cursor-team-kit/skills/deslop/SKILL.md` Follow local conventions, remove redundant guards and catch blocks on trusted paths, fix casts that bypass type checks and simplify nesting with early returns. Preserve behavior during cleanup unless fixing a clear bug.
 
 ## Overrides
 
