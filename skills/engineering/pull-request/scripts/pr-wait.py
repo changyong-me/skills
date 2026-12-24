@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Return a token for the current PR snapshot, optionally waiting for a change."""
+"""Print a token for the current PR snapshot."""
 
 import argparse
 import hashlib
@@ -24,7 +24,7 @@ def snapshot(url):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url", help="GitHub pull request URL")
-    parser.add_argument("--since", help="wait up to five minutes for a different token")
+    parser.add_argument("--since", metavar="TOKEN", help="wait up to 5 min for a change")
     args = parser.parse_args()
 
     deadline = time.monotonic() + 300
@@ -41,4 +41,4 @@ if __name__ == "__main__":
     try:
         main()
     except (OSError, subprocess.SubprocessError, ValueError, KeyError) as error:
-        raise SystemExit(f"pr-wait: {error}") from None
+        raise SystemExit(f"pr-wait.py: {error}") from None

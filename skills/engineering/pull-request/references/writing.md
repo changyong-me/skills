@@ -1,27 +1,21 @@
 # Writing a pull request
 
-Use `tech-writing` and project vocabulary. Title the PR by outcome, matching recently merged PRs.
-
-The repository's PR template takes precedence over the guidance below.
+Use `tech-writing` and project vocabulary. Title the PR by outcome, matching recently merged PRs. Follow the repository's template if available. Otherwise, start with Summary and add the remaining sections in order as needed.
 
 ## Summary
 
-Lead with the problem and solution. Leave file details to the diff. Place the smallest useful visual next to the point it explains.
+Lead with the problem and solution. Leave file details to the diff. If a visual helps, place it next to the point it explains.
 
 - Pseudocode for logic or state.
-- Call tree for runtime behavior.
-- Component tree for UI structure.
-- Shallow directory tree only for repo layout changes.
+- Call tree for runtime behavior, component tree for UI structure or shallow directory tree for repository layout.
 - Mermaid for system interactions.
-- Diff sketch for changes within existing structure.
-- Full code block when most of it is new, omissions would hide ownership or execution order, or readers need a copyable example.
+- Diff sketch for changes to existing code.
+- Full code block for mostly new code, copyable examples or cases where omissions hide ownership or execution order.
 
 ## Evidence
 
-Compare the same case before and after. Pair screenshots for visual changes. For behavior, show test results or command output. If a test failed before and passed after, include its pseudocode. Identify any unverified side.
+Compare the same case before and after when possible. Pair screenshots for visual changes. For behavior changes, show test results or command output. If a test failed before the fix and passed afterward, include its pseudocode. Note verification gaps.
 
 ## Merge danger
 
-Call a change a one-way door if it's hard or impossible to reverse and a two-way door if rollback is cheap. Explain what a revert undoes and what persists.
-
-Summarize the blast radius in one word, then identify which users or systems could be affected and how.
+For risky or hard-to-reverse changes, describe who or what could be affected and how. Explain what a revert undoes and what persists.

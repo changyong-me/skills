@@ -1,3 +1,3 @@
 interface:
   display_name: "Pull Request"
-  short_description: "Pull request workflow from creation to merge"
+  short_description: "Write and monitor pull requests"
