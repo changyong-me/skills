@@ -1,0 +1,3 @@
+interface:
+  display_name: "Deterministic Checks"
+  short_description: "Design reproducible checks for specific failures"
