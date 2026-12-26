@@ -28,15 +28,23 @@ Enforce rules through APIs, types, lint rules or tests whenever possible. Keep o
 
 Keep written guidance only for decisions that require judgment. If you need to repeat that guidance or correct the same mistake again, make the instruction more prominent and show an example of the mistake.
 
-## Write instructions for agents
+## Write agent instructions
 
-Put shared instructions in the main document. Link to specialized guidance where the agent chooses a path. Name the condition and the destination together.
+Keep shared instructions and required steps in the main document. Link to specialized guidance where the agent chooses a path. Name the condition and the destination together.
 
 Keep each rule beside its exceptions. Put conditions and warnings before the actions they govern. Number steps only when order matters.
 
 Make it possible to check when each step is complete. Name the full scope, as in "Record the old and new response shapes for every changed endpoint."
 
-When writing a skill, follow the [skill guide](references/skills.md) to choose how agents find it and when to split it.
+## Design agent skills
+
+Use explicit invocation when the user decides whether to start the task. Write a short description for someone choosing a skill.
+
+Allow automatic invocation when an agent should recognize the task on its own or another skill needs the guidance. Name each distinct situation in the description once. Use the terms people already use for the task.
+
+Move details needed by one branch into a linked reference. Give that branch its own skill when it has an independent trigger or several skills need to invoke it.
+
+If agents miss a reference, make its trigger more precise before moving the content inline. If they skip a step, make its completion condition observable. Try the same task with and without a disputed instruction and keep it only if it improves the result.
 
 ## Review code comments
 
