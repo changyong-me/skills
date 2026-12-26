@@ -7,7 +7,7 @@ Personal collection of agent skills for software engineering, workflow orchestra
 | Category | Purpose | Skills |
 | --- | --- | --- |
 | [Principles](skills/principles/) | Prevent mistakes through code design, catch remaining errors with deterministic checks, and document what requires judgment. | [codebase-design](skills/principles/codebase-design/SKILL.md), [deterministic-checks](skills/principles/deterministic-checks/SKILL.md), [documentation](skills/principles/documentation/SKILL.md) |
-| [Development](skills/development/) | Clarify goals, prototype designs, delegate work, and take changes through implementation and review. | [teach-back](skills/development/teach-back/SKILL.md), [prototype](skills/development/prototype/SKILL.md), [delegation](skills/development/delegation/SKILL.md)<br>`autopilot`, `pull-request`, `review-loop` (planned) |
+| [Development](skills/development/) | Clarify goals, prototype designs, delegate work, and take changes through implementation and review. | [teach-back](skills/development/teach-back/SKILL.md), [prototype](skills/development/prototype/SKILL.md), [delegation](skills/development/delegation/SKILL.md), [pull-request](skills/development/pull-request/SKILL.md)<br>`autopilot`, `review-loop` (planned) |
 | [Maintenance](skills/maintenance/) | Audit repositories and coding sessions, and keep project verification skills up to date. | [audit-maintainability](skills/maintenance/audit-maintainability/SKILL.md), [create-verification](skills/maintenance/create-verification/SKILL.md), [maintain-verification](skills/maintenance/maintain-verification/SKILL.md) |
 
 ## Approach
