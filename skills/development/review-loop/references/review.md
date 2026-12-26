@@ -6,15 +6,15 @@ Don't edit files, commit, push, comment on PRs or start subagents. In the first 
 
 Read the surrounding code to find bugs, broken callers and mismatches with the intent. Skip style unless it hides a bug. Flag unnecessary code, guards and low-value tests and suggest what to delete, trim or combine.
 
-Request a test only for a realistic regression that existing checks miss. Explain why they miss it. Skip test requests for rare edge cases, UI polish and `Minor` findings.
+Request a test only for a realistic regression that existing checks miss. Explain why they miss it. Skip test requests for rare edge cases, UI polish and `Nit` findings.
 
 ## Severity
 
-Classify rare edge cases, other paths and test requests without a specific regression as `Minor`. Otherwise, use the first matching severity.
+Classify rare edge cases, other paths and test requests without a specific regression as `Nit`. Otherwise, use the first matching severity.
 
-- **Critical** if the change breaks the intended behavior.
-- **Major** if callers will encounter a bug.
-- **Minor** otherwise.
+- **Blocker** if the change breaks the intended behavior.
+- **Should** if callers will encounter a bug.
+- **Nit** otherwise.
 
 ## Report findings
 

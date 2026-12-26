@@ -21,21 +21,21 @@ Send the [review instructions](references/review.md) with the absolute repositor
 
 ## Handle findings
 
-Check each finding against the code and judge its [severity](references/review.md#severity) yourself. Decline `Minor` or out-of-scope findings in one line and note them for follow-up. If you dispute a finding, cite a specific file and line, a test or command output.
+Check each finding against the code and judge its [severity](references/review.md#severity) yourself. Decline `Nit` or out-of-scope findings in one line and note them for follow-up. If you dispute a finding, cite a specific file and line, a test or command output.
 
-Fix only confirmed `Critical` or `Major` issues within scope. Make the smallest change that solves the problem. Prefer deleting or narrowing code over adding helpers, caches or options.
+Fix only confirmed `Blocker` or `Should` issues within scope. Make the smallest change that solves the problem. Prefer deleting or narrowing code over adding helpers, caches or options.
 
 Prove each fix works. Keep a permanent test only if it meets the project's standards. Rerun the checks and `git diff --shortstat <base>`.
 
 ## Repeat the review
 
-Repeat only if a `Critical` or `Major` finding remains open or you changed behavior since the last review. Stop early for `Minor` findings alone or edits limited to documentation, comments, formatting or deleting redundant tests.
+Repeat only if a `Blocker` or `Should` finding remains open or you changed behavior since the last review. Stop early for `Nit` findings alone or edits limited to documentation, comments, formatting or deleting redundant tests.
 
 Give the same or a new reviewer the original brief, decisions and evidence by finding ID, and the diff since the last round.
 
 ## Finish
 
-Treat the current diff as approved only when no `Critical` or `Major` findings remain open and no further round is needed.
+Treat the current diff as approved only when no `Blocker` or `Should` findings remain open and no further round is needed.
 
 If the review stalls or you need more rounds than allowed, summarize each side in two or three lines and let the user decide. The round limit never implies approval.
 
