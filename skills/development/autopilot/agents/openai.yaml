@@ -1,0 +1,5 @@
+interface:
+  display_name: "Autopilot"
+  short_description: "Take a change from implementation through independent review to a merge-ready PR"
+policy:
+  allow_implicit_invocation: false
