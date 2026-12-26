@@ -1,17 +1,19 @@
-# Babysit a PR
+# Babysit a PR or stack
 
-## Watch the PR
+## Start watching
 
-Watch one PR at a time until it's ready to merge or needs the owner's attention. Never rebase, retarget or force-push while babysitting. Run [`python3 scripts/watch-pr.py <pr-url>`](../scripts/watch-pr.py) from the skill directory with an authenticated GitHub CLI.
+With the GitHub CLI authenticated, run [`python3 scripts/watch-pr.py -R OWNER/REPO 42`](../scripts/watch-pr.py) from the skill directory. Replace `OWNER/REPO` and `42` with the repository and PR number.
+
+For a stack, list every open PR number in dependency order, starting with the lowest PR. If another PR joins the stack, restart with the updated list.
 
 ## Handle blockers
 
-1. **Conflicts and stale branches.** On a conflict or a `BEHIND` merge state, stop and name the branch that needs a rebase. Ask the owner to check the base for new callers of moved or deleted code.
-2. **Review threads.** Report unresolved threads with links and stop. Leave replies, fixes and resolution to the owner.
-3. **CI.** Give a flaky check one fresh run. Commit a fix only for a failure caused by this diff. Run the watcher again after a retry or fix.
+Never rebase, retarget or force-push while babysitting. If any PR has a conflict or is `BEHIND`, stop before investigating CI. Name the branch that needs a rebase and ask the owner to check the base for new callers of moved or deleted code.
+
+Inspect failing checks with `gh pr checks 42 -R OWNER/REPO`. Give a flaky check one fresh run. Commit a fix only for a failure caused by this diff. Restart the watcher after a retry or fix.
 
 ## Stop watching
 
-If the PR was merged or closed, report the outcome and stop. If the user needs to make a decision, stop and explain the choice. If the watcher times out or fails, stop and report the error.
+If a PR was closed without merging, report it and stop. If the user needs to make a decision, stop and explain the choice. Report any monitoring failure or timeout.
 
-If `reviewDecision` is `REVIEW_REQUIRED`, wait for approval even when the watcher returns `READY`. Babysitting never authorizes a merge.
+Wait for required approvals. When one PR merges, keep watching the rest. Report which PRs merged and which are ready to merge. Babysitting never authorizes a merge.

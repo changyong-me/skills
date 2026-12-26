@@ -1,11 +1,11 @@
 ---
 name: pull-request
-description: Write and babysit pull requests. Use when drafting a PR, opening one or monitoring it until it's ready to merge.
+description: Write and babysit pull requests. Use when drafting a PR, opening one or monitoring a PR or stack until it's ready to merge.
 ---
 
 # Pull request
 
-Write the PR so a reviewer can understand the change, see it work and judge the risk in a minute. If the task includes monitoring, [babysit the PR](references/babysit.md) until it's ready to merge.
+Write the PR so a reviewer can understand the change, see it work and judge the risk in a minute. If the task includes monitoring, [babysit the PR or stack](references/babysit.md) until it's ready to merge.
 
 ## Open the PR
 
