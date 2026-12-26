@@ -3,10 +3,11 @@
 ## Sources
 
 [cursor/plugins](https://github.com/cursor/plugins/tree/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1)
-- `pstack/skills/correct/SKILL.md` Choose where to enforce a rule, give actionable diagnostics, limit new violations and reproduce failures locally and in CI. Require human approval for each exception and record its reason and expiry date on the offending line.
-- `pstack/skills/principle-test-behavior-not-implementation/SKILL.md` Check observable outcomes, distinguish broken behavior from internal changes and pair negative claims with positive cases.
-- `pstack/skills/tdd/SKILL.md` Reproduce regressions before the fix, verify the failure reason and rerun afterward. Avoid brittle tests and preserve the required behavior.
+
+- `pstack/skills/correct/SKILL.md` Enforcement order, actionable diagnostics, gradual rollout, consistent local and CI checks and human approval for exceptions.
+- `pstack/skills/principle-test-behavior-not-implementation/SKILL.md` Observable outcomes, positive cases for negative assertions and tests that survive refactoring.
+- `pstack/skills/tdd/SKILL.md` Verifying that the same regression case fails before the fix and passes afterward.
 
 ## Overrides
 
-Omit the `correct` requirement to maintain a table of rules and their enforcement mechanisms in agent instructions.
+`correct` requires a table of rules and enforcement mechanisms in agent instructions. `deterministic-checks` omits that requirement.

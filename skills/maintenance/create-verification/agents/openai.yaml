@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create Verification"
+  short_description: "Create and test a project skill that verifies an app through real user actions"
+policy:
+  allow_implicit_invocation: false

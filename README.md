@@ -8,7 +8,7 @@ Personal collection of agent skills for software engineering, workflow orchestra
 | --- | --- | --- |
 | [Principles](skills/principles/) | Prevent mistakes through code design, catch remaining errors with deterministic checks, and document what requires judgment. | [codebase-design](skills/principles/codebase-design/SKILL.md), [deterministic-checks](skills/principles/deterministic-checks/SKILL.md), [documentation](skills/principles/documentation/SKILL.md) |
 | Development (planned) | Clarify goals, prototype designs, delegate work, and take changes through implementation and review. | `restate`, `prototype`, `delegation`, `autopilot`, `pull-request`, `review-loop` |
-| Maintenance (planned) | Audit repositories and coding sessions, and keep project verification skills up to date. | `audit-maintainability`, `create-verification`, `maintain-verification` |
+| [Maintenance](skills/maintenance/) | Audit repositories and coding sessions, and keep project verification skills up to date. | [audit-maintainability](skills/maintenance/audit-maintainability/SKILL.md), [create-verification](skills/maintenance/create-verification/SKILL.md), [maintain-verification](skills/maintenance/maintain-verification/SKILL.md) |
 
 ## Approach
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Maintain Verification"
+  short_description: "Check every mapped feature against source code and the running app, then repair the verification skill"
+policy:
+  allow_implicit_invocation: false

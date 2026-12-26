@@ -1,0 +1,5 @@
+interface:
+  display_name: "Audit Maintainability"
+  short_description: "Audit a repository or coding session for maintainability and recommend improvements to design, checks and documentation"
+policy:
+  allow_implicit_invocation: false
