@@ -13,6 +13,8 @@ If the visual direction is open, gather examples into a mood board of themes, co
 
 Build only what you need to answer the question. Work in a scratch directory outside the production source tree. Skip planning, tests and abstractions. Try ideas beyond the user's suggestions and discard weak ones.
 
+If the codebase has no precedent for a UI interaction or architectural decision, or if the choice depends on how the product feels to use, build two or three prototypes and compare them side by side.
+
 - **Visuals.** Use plain HTML, CSS and JavaScript or the lightest tools that can show the idea. Skip the production framework. CDN dependencies and hot reload are fine.
 - **Behavior or timing.** Write the smallest script that reproduces the behavior you want to observe.
 

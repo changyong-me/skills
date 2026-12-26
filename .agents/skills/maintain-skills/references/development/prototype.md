@@ -6,6 +6,7 @@
 
 - `pstack/skills/poteto-mode/SKILL.md` Starting a prototype when an experiment can settle a design choice.
 - `pstack/skills/poteto-mode/playbooks/prototype.md` Choosing a design through disposable experiments, comparing alternatives and recommending an approach based on direct observation.
+- `pstack/skills/principle-exhaust-the-design-space/SKILL.md` Comparing two or three prototypes for novel designs or decisions that depend on feel.
 
 ## Overrides
 

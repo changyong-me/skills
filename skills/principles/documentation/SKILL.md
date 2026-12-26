@@ -20,11 +20,17 @@ Choose one purpose per document. Link to other documents when readers need a dif
 
 Use the project's terms and the exact names of commands, flags and symbols. Replace generic claims with observable effects. Cut sentences that change neither understanding nor action.
 
+## Prune agent instructions
+
+Remove instructions that restate code or types. Cut redundant steps and unnecessary templates. Delete reference files that add no information.
+
+Enforce rules through APIs, types, lint rules or tests whenever possible. Keep operational, security and policy safeguards in place until you verify enforcement. Once the check catches a real violation, delete the instruction it replaces.
+
+Keep written guidance only for decisions that require judgment. If you need to repeat that guidance or correct the same mistake again, make the instruction more prominent and show an example of the mistake.
+
 ## Write instructions for agents
 
-Remove instructions that restate code or types. When a rule can be enforced mechanically, encode it in an API, a type, a lint rule or a test. Keep operational, security and policy safeguards in place until you verify enforcement. Once the check catches a real violation, delete the instruction it replaces.
-
-Keep only the guidance that still requires judgment. Put shared instructions in the main document. Link to specialized guidance where the agent chooses a path. Name the condition and the destination together.
+Put shared instructions in the main document. Link to specialized guidance where the agent chooses a path. Name the condition and the destination together.
 
 Keep each rule beside its exceptions. Put conditions and warnings before the actions they govern. Number steps only when order matters.
 

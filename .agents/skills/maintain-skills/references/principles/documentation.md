@@ -12,6 +12,8 @@
 - `pstack/skills/technical-writing/SKILL.md` Document types, exact terminology and conditions placed before actions.
 - `pstack/skills/unslop/SKILL.md` Replacing generic claims with observable effects.
 - `pstack/skills/no-prose/SKILL.md` Verifying that checks catch real violations before removing the instructions they replace.
+- `pstack/skills/principle-encode-lessons-in-structure/SKILL.md` Turning repeated corrections into checks or examples of mistakes that require judgment.
+- `pstack/skills/principle-subtract-before-you-add/SKILL.md` Removing redundant steps, unnecessary templates and references that add no information.
 - `pstack/agents/comment-sicko.md` Tracing unclear comments, deleting those without a confirmed exception and flagging confusing code.
 
 ## Overrides

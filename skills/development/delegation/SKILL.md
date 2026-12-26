@@ -5,7 +5,7 @@ description: Write a self-contained brief for another agent. Use when turning ag
 
 # Delegation
 
-In a few plain sentences, state the goal, how to verify it and what counts as a pass. Write for an agent who has not seen this conversation. Specify the evidence to return, such as command output, a saved value or a before-and-after measurement.
+Use `documentation` to write the brief. In a few plain sentences, state the goal, how to verify it and what counts as a pass. Specify the evidence to return, such as command output, a saved value or a before-and-after measurement.
 
 Share relevant symptoms, reproduction steps, logs or links. Leave out suspected causes until the agent describes the problem in its own words.
 
@@ -19,4 +19,6 @@ Name stable interfaces such as commands, types or function signatures. Omit file
 
 ## Brief a subagent
 
-Define the agent's assignment and the artifact or report it should return. If agents write in parallel, give each its own writable output. For verification tasks, ask for every defect the agent can demonstrate.
+Define the agent's assignment and the artifact or report it should return. If agents write in parallel, give each its own writable output.
+
+For large files or long command outputs, ask the agent to summarize its findings and cite the supporting evidence. For verification tasks, ask for every defect the agent can demonstrate.
