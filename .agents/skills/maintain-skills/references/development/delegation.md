@@ -13,4 +13,4 @@
 
 ## Overrides
 
-`AGENT-BRIEF.md` posts a comment when triage marks an issue or PR ready for an agent. `delegation` uses the brief as the issue body when recording agreed work.
+- `AGENT-BRIEF.md` posts a comment when triage marks an issue or PR ready for an agent. `delegation` uses the brief as the issue body when recording agreed work.

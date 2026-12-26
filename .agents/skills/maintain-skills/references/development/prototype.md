@@ -9,4 +9,4 @@
 
 ## Overrides
 
-The playbook routes work to `Feature` when no design decision remains and hands the chosen design to `Feature` or `architect` for implementation. The standalone skill leaves invocation to its description and ends with the evidence, recommendation and prototype path.
+- The playbook routes work to `Feature` when no design decision remains and hands the chosen design to `Feature` or `architect` for implementation. The standalone skill leaves invocation to its description and ends with the evidence, recommendation and prototype path.

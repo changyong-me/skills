@@ -16,4 +16,4 @@
 
 ## Overrides
 
-`no-prose` requires a blinded evaluation to justify retaining guidance after pruning. `documentation` makes that evaluation optional.
+- `no-prose` requires a blinded evaluation to justify retaining guidance after pruning. `documentation` makes that evaluation optional.

@@ -40,6 +40,6 @@ Clean up after failed or stalled attempts and after the final retest. Stop only 
 
 Summarize source and live coverage, unreachable paths, product failures and corrections. Choose one outcome.
 
-- **Clean** means every feature was checked in source and in the app, and the skill needs no corrections. Skip branch creation.
-- **Changed** requires the same coverage and proven corrections. Reread every changed file and open one pull request containing only the verification skill changes. Include its link.
-- **Blocked** means coverage is incomplete or the corrections cannot be published safely. Explain the blocker and leave the pull request unopened.
+- **Clean** means every feature was checked in source and in the app, and the skill needs no corrections.
+- **Changed** requires the same coverage and verified corrections. Reread every changed file before reporting the result.
+- **Blocked** means coverage is incomplete or you couldn't verify a correction. Explain what prevented verification.

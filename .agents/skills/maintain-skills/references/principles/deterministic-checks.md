@@ -10,4 +10,4 @@
 
 ## Overrides
 
-`correct` requires a table of rules and enforcement mechanisms in agent instructions. `deterministic-checks` omits that requirement.
+- `correct` requires a table of rules and enforcement mechanisms in agent instructions. `deterministic-checks` omits that requirement.

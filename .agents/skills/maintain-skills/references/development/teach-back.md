@@ -12,4 +12,4 @@
 
 ## Overrides
 
-`grilling` asks questions in rounds to resolve every design decision. `teach-back` revises the explanation after each correction and stops when the user confirms the problem and goal.
+- `grilling` asks questions in rounds to resolve every design decision. `teach-back` revises the explanation after each correction and stops when the user confirms the problem and goal.

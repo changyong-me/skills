@@ -23,4 +23,4 @@
 
 ## Overrides
 
-`codebase-design` omits the `architect` requirement to run `arena` for large or contested designs.
+- `codebase-design` omits the `architect` requirement to run `arena` for large or contested designs.

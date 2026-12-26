@@ -11,4 +11,4 @@
 
 ## Overrides
 
-`create-verification-skill` writes to `.cursor/skills/`. `create-verification` uses the project's local skill directory.
+- `create-verification-skill` writes to `.cursor/skills/`. `create-verification` uses the project's local skill directory.

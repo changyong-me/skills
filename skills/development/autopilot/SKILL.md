@@ -10,7 +10,7 @@ Lead the design, delegate implementation and verify the result yourself. Follow 
 
 ## Plan the work
 
-Trace the affected code and its callers. Use `codebase-design` to choose the data structures, interfaces and state ownership before assigning work.
+Trace the affected code and its callers. Use `codebase-design` to choose the data structures, interfaces and state ownership before assigning work. When adding or revising checks, use `deterministic-checks` to define what should pass and what should fail.
 
 Record these four tasks in the plan and update them at each phase boundary. Keep any item that doesn't apply and explain why.
 
@@ -31,7 +31,7 @@ If a subagent can't delegate further, have it implement the change directly. Kee
 
 Keep edits focused. For files derived from an upstream source, check the original before editing. When changing a shared component, update and verify every affected caller.
 
-Build, verify and commit one small unit at a time, including review fixes. Exercise the change through the affected interface. If the result is inconclusive or you tested a different interface, report the gap and leave the unit unverified.
+Build, verify and commit one small unit at a time, including review fixes. Test through the affected interface. Use the project's `verify-<app>` skill when it covers that path. If the result is inconclusive or you tested a different interface, report the gap and leave the unit unverified.
 
 ## Review and open PRs
 
