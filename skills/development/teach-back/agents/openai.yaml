@@ -1,0 +1,5 @@
+interface:
+  display_name: "Teach Back"
+  short_description: "Check your understanding of the user's problem and goal without making changes"
+policy:
+  allow_implicit_invocation: false
