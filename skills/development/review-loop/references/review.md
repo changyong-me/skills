@@ -4,7 +4,11 @@
 
 Don't edit files, commit, push, comment on PRs or start subagents. In the first round, inspect `git diff <base> [-- <paths>]` and any untracked files in scope listed by `git status --short`. In later rounds, check only open findings and changed code.
 
-Read the surrounding code to find bugs, broken callers and mismatches with the intent. Skip style unless it hides a bug. Flag unnecessary code, guards and low-value tests and suggest what to delete, trim or combine.
+Read the surrounding code to find bugs, broken callers and mismatches with the intent. Skip style unless it hides a bug. Flag unnecessary code, guards and low-value tests and suggest what to delete, trim or combine. Consult the skills that apply to the change.
+
+- Use `codebase-design` to assess interfaces, abstractions and state ownership.
+- Use `deterministic-checks` to evaluate tests, lint rules, type checks and CI.
+- Use `documentation` to review docs, comments and agent instructions.
 
 Request a test only for a realistic regression that existing checks miss. Explain why they miss it. Skip test requests for rare edge cases, UI polish and `Nit` findings.
 
