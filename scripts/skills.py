@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import sys
+from functools import cache
 from pathlib import Path
 from runpy import run_path
 from urllib.parse import unquote, urlsplit
@@ -74,33 +75,82 @@ def render(path):
     return yaml
 
 
-def check_document(path):
+def heading_slug(title):
+    """Use the visible link text and preserve literal underscores in code and names."""
+    title = re.sub(r"\[([^\]]*)\]\([^)]+\)", r"\1", title)
+    title = re.sub(
+        r"`[^`]*`|(?<!\w)(_+)(\S(?:.*?\S)?)\1(?!\w)",
+        lambda match: match[2] or match[0],
+        title,
+    )
+    return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+
+
+class Markdown:
+    """Collect links, heading IDs and fenced examples in one pass."""
+
+    def __init__(self, path):
+        self.issues = []
+        self.links = []
+        self.anchors = set()
+        self.examples = {}
+        current = None
+        fence = None
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if "\u2014" in line:
+                self.issues.append(f"line {number}: remove the em dash")
+            marker = re.match(r"\s*(`{3,}|~{3,})", line)
+            if marker:
+                if not fence:
+                    fence = marker[1]
+                elif marker[1].startswith(fence) and line.strip() == marker[1]:
+                    fence = None
+                continue
+
+            heading = re.match(r"^ {0,3}#{1,6}\s+(.+)", line)
+            if heading:
+                base = heading_slug(re.sub(r"\s+#+$", "", heading[1].strip()))
+                if fence:
+                    self.examples.setdefault(base, current)
+                else:
+                    current = self.add_heading(base)
+            if not fence:
+                for link in re.findall(r"\]\(([^)\s]+)\)", re.sub(r"`[^`]*`", "", line)):
+                    self.links.append((number, link))
+
+    def add_heading(self, base):
+        anchor = base
+        suffix = 0
+        while anchor in self.anchors:
+            suffix += 1
+            anchor = f"{base}-{suffix}"
+        self.anchors.add(anchor)
+        return anchor
+
+
+def check_document(path, read_document=Markdown):
     if path.parent.name == "references" and not KEBAB.fullmatch(path.stem):
         yield "use a kebab-case reference filename"
-    fence = None
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if "\u2014" in line:
-            yield f"line {number}: remove the em dash"
-        marker = re.match(r"\s*(`{3,}|~{3,})", line)
-        if marker and not fence:
-            fence = marker[1]
+    document = read_document(path.resolve())
+    yield from document.issues
+    for number, link in document.links:
+        url = urlsplit(link)
+        if url.scheme or url.netloc or url.path.startswith("/"):
             continue
-        if fence:
-            if line.strip() == fence:
-                fence = None
-            continue
-        for link in re.findall(r"\]\(([^)\s]+)\)", re.sub(r"`[^`]*`", "", line)):
-            url = urlsplit(link)
-            if url.scheme or url.netloc or url.path.startswith("/"):
+        target = path.parent / unquote(url.path) if url.path else path
+        if not target.exists():
+            yield f"line {number}: missing link target {link}"
+        elif url.fragment and target.suffix == ".md":
+            index = read_document(target.resolve())
+            fragment = unquote(url.fragment)
+            if fragment in index.anchors:
                 continue
-            target = path.parent / unquote(url.path) if url.path else path
-            if not target.exists():
-                yield f"line {number}: missing link target {link}"
-            elif url.fragment and target.suffix == ".md":
-                headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.M)
-                anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
-                if unquote(url.fragment) not in anchors:
-                    yield f"line {number}: missing heading {link}"
+            issue = f"line {number}: missing heading {link}"
+            if fragment in index.examples:
+                issue += " (inside a fenced code block)"
+                if index.examples[fragment]:
+                    issue += f", try #{index.examples[fragment]}"
+            yield issue
 
 
 def main():
@@ -155,8 +205,10 @@ def main():
                 continue
             if any(not p.name.startswith(".") for p in directory.iterdir()):
                 errors.append(f"{directory.relative_to(ROOT)}: missing SKILL.md")
+        read_document = cache(Markdown)
         for path in documents:
-            errors.extend(f"{path.relative_to(ROOT)}: {issue}" for issue in check_document(path))
+            for issue in check_document(path, read_document):
+                errors.append(f"{path.relative_to(ROOT)}: {issue}")
 
     if errors:
         print("\n".join(errors), file=sys.stderr)
