@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import sys
+from functools import cache
 from pathlib import Path
 from runpy import run_path
 from urllib.parse import unquote, urlsplit
@@ -13,7 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 COLLECTION = ROOT / "skills"
 LOCAL = ROOT / ".agents/skills"
 MAINTENANCE = LOCAL / "maintain-skills"
-SOURCE_MAPS = MAINTENANCE / "references"
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -75,33 +75,82 @@ def render(path):
     return yaml
 
 
-def check_document(path):
+def heading_slug(title):
+    """Use the visible link text and preserve literal underscores in code and names."""
+    title = re.sub(r"\[([^\]]*)\]\([^)]+\)", r"\1", title)
+    title = re.sub(
+        r"`[^`]*`|(?<!\w)(_+)(\S(?:.*?\S)?)\1(?!\w)",
+        lambda match: match[2] or match[0],
+        title,
+    )
+    return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+
+
+class Markdown:
+    """Collect links, heading IDs and fenced examples in one pass."""
+
+    def __init__(self, path):
+        self.issues = []
+        self.links = []
+        self.anchors = set()
+        self.examples = {}
+        current = None
+        fence = None
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if "\u2014" in line:
+                self.issues.append(f"line {number}: remove the em dash")
+            marker = re.match(r"\s*(`{3,}|~{3,})", line)
+            if marker:
+                if not fence:
+                    fence = marker[1]
+                elif marker[1].startswith(fence) and line.strip() == marker[1]:
+                    fence = None
+                continue
+
+            heading = re.match(r"^ {0,3}#{1,6}\s+(.+)", line)
+            if heading:
+                base = heading_slug(re.sub(r"\s+#+$", "", heading[1].strip()))
+                if fence:
+                    self.examples.setdefault(base, current)
+                else:
+                    current = self.add_heading(base)
+            if not fence:
+                for link in re.findall(r"\]\(([^)\s]+)\)", re.sub(r"`[^`]*`", "", line)):
+                    self.links.append((number, link))
+
+    def add_heading(self, base):
+        anchor = base
+        suffix = 0
+        while anchor in self.anchors:
+            suffix += 1
+            anchor = f"{base}-{suffix}"
+        self.anchors.add(anchor)
+        return anchor
+
+
+def check_document(path, read_document=Markdown):
     if path.parent.name == "references" and not KEBAB.fullmatch(path.stem):
         yield "use a kebab-case reference filename"
-    fence = None
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if "\u2014" in line:
-            yield f"line {number}: remove the em dash"
-        marker = re.match(r"\s*(`{3,}|~{3,})", line)
-        if marker and not fence:
-            fence = marker[1]
+    document = read_document(path.resolve())
+    yield from document.issues
+    for number, link in document.links:
+        url = urlsplit(link)
+        if url.scheme or url.netloc or url.path.startswith("/"):
             continue
-        if fence:
-            if line.strip() == fence:
-                fence = None
-            continue
-        for link in re.findall(r"\]\(([^)\s]+)\)", re.sub(r"`[^`]*`", "", line)):
-            url = urlsplit(link)
-            if url.scheme or url.netloc or url.path.startswith("/"):
+        target = path.parent / unquote(url.path) if url.path else path
+        if not target.exists():
+            yield f"line {number}: missing link target {link}"
+        elif url.fragment and target.suffix == ".md":
+            index = read_document(target.resolve())
+            fragment = unquote(url.fragment)
+            if fragment in index.anchors:
                 continue
-            target = path.parent / unquote(url.path) if url.path else path
-            if not target.exists():
-                yield f"line {number}: missing link target {link}"
-            elif url.fragment and target.suffix == ".md":
-                headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.M)
-                anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
-                if unquote(url.fragment) not in anchors:
-                    yield f"line {number}: missing heading {link}"
+            issue = f"line {number}: missing heading {link}"
+            if fragment in index.examples:
+                issue += " (inside a fenced code block)"
+                if index.examples[fragment]:
+                    issue += f", try #{index.examples[fragment]}"
+            yield issue
 
 
 def main():
@@ -114,23 +163,13 @@ def main():
     errors = []
     updates = {}
     roots = (COLLECTION, LOCAL)
-    skills = [path for root in roots for path in sorted(root.rglob("SKILL.md"))]
-    published = list(COLLECTION.glob("*/*/SKILL.md"))
-    if not published:
-        parser.error("no skills found under skills/<category>/<skill>/")
-
-    directories = set(COLLECTION.glob("*/*")) | set(LOCAL.glob("*"))
-    names = set()
-    for path in skills:
-        if path.parent not in directories:
-            errors.append(
-                f"{path.relative_to(ROOT)}: expected skills/<category>/<skill>/SKILL.md "
-                "or .agents/skills/<skill>/SKILL.md"
-            )
-            continue
-        if path.parent.name in names:
-            errors.append(f"{path.relative_to(ROOT)}: duplicate skill name {path.parent.name}")
-        names.add(path.parent.name)
+    changes = run_path(str(MAINTENANCE / "scripts/changes.py"))
+    try:
+        skills, maps, directories = changes["inventory"](include_local=True)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+    for path in skills.values():
         try:
             expected = render(path)
         except ValueError as error:
@@ -146,19 +185,15 @@ def main():
                 errors.append(f"{target.relative_to(ROOT)}: run python3 scripts/skills.py sync")
 
     if check:
-        expected_maps = {
-            SOURCE_MAPS / p.parent.relative_to(COLLECTION).with_suffix(".md")
-            for p in published
-        }
-        actual_maps = set(SOURCE_MAPS.rglob("*.md"))
+        expected_maps = set(maps.values())
+        actual_maps = set(changes["SOURCE_MAPS"].rglob("*.md"))
         for path in sorted(expected_maps - actual_maps):
             errors.append(f"{path.relative_to(ROOT)}: missing source map")
         for path in sorted(actual_maps - expected_maps):
             errors.append(f"{path.relative_to(ROOT)}: no matching published skill")
-        read_sources = run_path(str(MAINTENANCE / "scripts/changes.py"))["sources"]
         for path in sorted(expected_maps & actual_maps):
             try:
-                read_sources(path)
+                changes["sources"](path)
             except (OSError, ValueError) as error:
                 errors.append(f"{path.relative_to(ROOT)}: {error}")
 
@@ -170,8 +205,10 @@ def main():
                 continue
             if any(not p.name.startswith(".") for p in directory.iterdir()):
                 errors.append(f"{directory.relative_to(ROOT)}: missing SKILL.md")
+        read_document = cache(Markdown)
         for path in documents:
-            errors.extend(f"{path.relative_to(ROOT)}: {issue}" for issue in check_document(path))
+            for issue in check_document(path, read_document):
+                errors.append(f"{path.relative_to(ROOT)}: {issue}")
 
     if errors:
         print("\n".join(errors), file=sys.stderr)

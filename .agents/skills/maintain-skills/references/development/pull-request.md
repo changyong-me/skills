@@ -18,3 +18,4 @@
 - Matt's `pr` takes terminology from `GLOSSARY.md`. This skill does not require a project glossary.
 - `Opening a PR` and `Babysit` support GitHub and Origin. This skill uses the GitHub CLI only.
 - `Babysit` offers three modes. This skill keeps only continuous monitoring of a PR or stack until it's ready to merge.
+- `Babysit` handles review threads before CI. This skill waits for required approvals but leaves review threads out of monitoring.

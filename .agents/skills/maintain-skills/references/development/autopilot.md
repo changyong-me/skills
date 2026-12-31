@@ -11,3 +11,8 @@
 - `Feature` uses `architect` for design and `arena` for competing implementations. `autopilot` chooses a design with `codebase-design` and assigns implementation through `delegation`.
 - `Feature` calls `interrogate` when the design is contested. `autopilot` requires approval from `review-loop` for every change before publishing.
 - `Feature` ends with `Opening a PR`. `autopilot` uses `pull-request` to open and monitor each PR, then hands it back to the user for merging.
+
+## Additions
+
+- When planning a new or revised check, `autopilot` uses `deterministic-checks` to distinguish valid cases from the failures the check should catch.
+- When `verify-<app>` covers the affected path, `autopilot` uses it to follow the project's steps for testing that interface.

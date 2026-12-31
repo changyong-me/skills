@@ -10,7 +10,38 @@ from tempfile import TemporaryDirectory
 
 
 SKILL = Path(__file__).resolve().parents[1]
-COLLECTION = SKILL.parents[2] / "skills"
+ROOT = SKILL.parents[2]
+COLLECTION = ROOT / "skills"
+SOURCE_MAPS = SKILL / "references"
+
+
+def inventory(include_local=False):
+    skills = {}
+    maps = {}
+    directories = set()
+    roots = [(COLLECTION, "*/*")]
+    if include_local:
+        roots.append((SKILL.parent, "*"))
+    for root, pattern in roots:
+        directories.update(root.glob(pattern))
+        for path in sorted(root.rglob("SKILL.md")):
+            if path.parent not in directories:
+                raise ValueError(
+                    f"{path.relative_to(ROOT)}: expected skills/<category>/<skill>/SKILL.md "
+                    "or .agents/skills/<skill>/SKILL.md"
+                )
+            name = path.parent.name
+            if name in skills:
+                raise ValueError(
+                    f"duplicate skill name {name}: {skills[name].relative_to(ROOT)} "
+                    f"and {path.relative_to(ROOT)}"
+                )
+            skills[name] = path
+            if root == COLLECTION:
+                maps[name] = SOURCE_MAPS / path.parent.relative_to(root).with_suffix(".md")
+    if not maps:
+        raise ValueError("no skills found under skills/<category>/<skill>/")
+    return skills, maps, directories
 
 
 def sources(path):
@@ -48,52 +79,79 @@ def sources(path):
 def compare(repo, groups):
     with TemporaryDirectory() as directory:
         def git(*args):
-            return subprocess.check_output(["git", *args], cwd=directory, text=True)
+            try:
+                return subprocess.check_output(["git", *args], cwd=directory, text=True)
+            except subprocess.CalledProcessError as error:
+                raise RuntimeError(f"git {args[0]} exited with status {error.returncode}") from error
 
         git("init", "--bare", "--quiet")
         url = f"https://github.com/{repo}.git"
         git("fetch", "--quiet", "--depth=1", "--no-tags", url, "HEAD")
         head = git("rev-parse", "FETCH_HEAD").strip()
-        previous = {sha for _, sha, _ in groups} - {head}
-        if previous:
-            git("fetch", "--quiet", "--depth=1", "--no-tags", url, *sorted(previous))
+        unavailable = {}
+        for sha in sorted({sha for _, sha, _ in groups} - {head}):
+            try:
+                git("fetch", "--quiet", "--depth=1", "--no-tags", url, sha)
+            except (OSError, RuntimeError) as error:
+                unavailable[sha] = f"cannot fetch {sha}: {error}. Check the pinned commit."
         print(f"{repo} at {head}")
-        for name, sha, paths in groups:
-            for path in paths:
-                git("cat-file", "-e", f"{sha}:{path}")
-            patch = git("diff", "--no-color", "--no-ext-diff", "--no-textconv", sha, head, "--", *paths)
+        failed = False
+        for source, sha, paths in groups:
+            label = f"{source.stem} ({source})"
+            if sha in unavailable:
+                print(f"{repo}: {label}: {unavailable[sha]}", file=sys.stderr)
+                failed = True
+                continue
+            try:
+                for path in paths:
+                    operation = f"verify {sha}:{path}"
+                    git("cat-file", "-e", f"{sha}:{path}")
+                operation = f"diff {sha} against {head}"
+                patch = git(
+                    "diff", "--no-color", "--no-ext-diff", "--no-textconv", sha, head, "--", *paths
+                )
+            except (OSError, RuntimeError, UnicodeDecodeError) as error:
+                print(
+                    f"{repo}: {label}: cannot {operation}: {error}. Check the source path and pin.",
+                    file=sys.stderr,
+                )
+                failed = True
+                continue
             if patch:
-                print(f"\n{name} since {sha}\n{patch}")
+                print(f"\n{label} since {sha}\n{patch}")
             else:
-                print(f"  {name}: unchanged")
+                print(f"  {label}: unchanged")
+        return failed
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skills", nargs="*", help="local skill names (default: all)")
     args = parser.parse_args()
-    maps = {
-        p.parent.name: SKILL / "references" / p.parent.relative_to(COLLECTION).with_suffix(".md")
-        for p in COLLECTION.glob("*/*/SKILL.md")
-    }
+    try:
+        _, maps, _ = inventory()
+    except ValueError as error:
+        parser.error(str(error))
     names = maps.keys()
     selected = set(args.skills) or names
-    if not names or selected - names:
+    if selected - names:
         parser.error(f"available skills: {', '.join(sorted(names))}")
 
     failed = False
     repos = {}
     for name in sorted(selected):
+        source = maps[name].relative_to(ROOT)
         try:
             for repo, sha, paths in sources(maps[name]):
-                repos.setdefault(repo, []).append((name, sha, paths))
+                repos.setdefault(repo, []).append((source, sha, paths))
         except (OSError, ValueError) as error:
-            print(f"{name}: cannot read source map: {error}", file=sys.stderr)
+            print(f"{name} ({source}): cannot read source map: {error}", file=sys.stderr)
             failed = True
     for repo, groups in repos.items():
         try:
-            compare(repo, groups)
-        except (OSError, subprocess.CalledProcessError) as error:
+            if compare(repo, groups):
+                failed = True
+        except (OSError, RuntimeError) as error:
             print(f"{repo}: comparison incomplete: {error}", file=sys.stderr)
             failed = True
     return int(failed)
