@@ -10,3 +10,7 @@
 
 - `sol-loop` selects a default reviewer model. `review-loop` leaves model selection to the caller.
 - `sol-loop` adds a review record above the model attribution when pushing to a PR. `review-loop` reports the outcome to the user and leaves the PR body unchanged.
+
+## Additions
+
+- Reviewers consult `codebase-design`, `deterministic-checks` and `documentation` as applicable so they judge changes by the same criteria used to make them.
