@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 COLLECTION = ROOT / "skills"
 LOCAL = ROOT / ".agents/skills"
 MAINTENANCE = LOCAL / "maintain-skills"
-SOURCE_MAPS = MAINTENANCE / "references"
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -114,23 +113,13 @@ def main():
     errors = []
     updates = {}
     roots = (COLLECTION, LOCAL)
-    skills = [path for root in roots for path in sorted(root.rglob("SKILL.md"))]
-    published = list(COLLECTION.glob("*/*/SKILL.md"))
-    if not published:
-        parser.error("no skills found under skills/<category>/<skill>/")
-
-    directories = set(COLLECTION.glob("*/*")) | set(LOCAL.glob("*"))
-    names = set()
-    for path in skills:
-        if path.parent not in directories:
-            errors.append(
-                f"{path.relative_to(ROOT)}: expected skills/<category>/<skill>/SKILL.md "
-                "or .agents/skills/<skill>/SKILL.md"
-            )
-            continue
-        if path.parent.name in names:
-            errors.append(f"{path.relative_to(ROOT)}: duplicate skill name {path.parent.name}")
-        names.add(path.parent.name)
+    changes = run_path(str(MAINTENANCE / "scripts/changes.py"))
+    try:
+        skills, maps, directories = changes["inventory"](include_local=True)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+    for path in skills.values():
         try:
             expected = render(path)
         except ValueError as error:
@@ -146,19 +135,15 @@ def main():
                 errors.append(f"{target.relative_to(ROOT)}: run python3 scripts/skills.py sync")
 
     if check:
-        expected_maps = {
-            SOURCE_MAPS / p.parent.relative_to(COLLECTION).with_suffix(".md")
-            for p in published
-        }
-        actual_maps = set(SOURCE_MAPS.rglob("*.md"))
+        expected_maps = set(maps.values())
+        actual_maps = set(changes["SOURCE_MAPS"].rglob("*.md"))
         for path in sorted(expected_maps - actual_maps):
             errors.append(f"{path.relative_to(ROOT)}: missing source map")
         for path in sorted(actual_maps - expected_maps):
             errors.append(f"{path.relative_to(ROOT)}: no matching published skill")
-        read_sources = run_path(str(MAINTENANCE / "scripts/changes.py"))["sources"]
         for path in sorted(expected_maps & actual_maps):
             try:
-                read_sources(path)
+                changes["sources"](path)
             except (OSError, ValueError) as error:
                 errors.append(f"{path.relative_to(ROOT)}: {error}")
 

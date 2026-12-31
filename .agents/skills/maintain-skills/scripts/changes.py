@@ -10,7 +10,38 @@ from tempfile import TemporaryDirectory
 
 
 SKILL = Path(__file__).resolve().parents[1]
-COLLECTION = SKILL.parents[2] / "skills"
+ROOT = SKILL.parents[2]
+COLLECTION = ROOT / "skills"
+SOURCE_MAPS = SKILL / "references"
+
+
+def inventory(include_local=False):
+    skills = {}
+    maps = {}
+    directories = set()
+    roots = [(COLLECTION, "*/*")]
+    if include_local:
+        roots.append((SKILL.parent, "*"))
+    for root, pattern in roots:
+        directories.update(root.glob(pattern))
+        for path in sorted(root.rglob("SKILL.md")):
+            if path.parent not in directories:
+                raise ValueError(
+                    f"{path.relative_to(ROOT)}: expected skills/<category>/<skill>/SKILL.md "
+                    "or .agents/skills/<skill>/SKILL.md"
+                )
+            name = path.parent.name
+            if name in skills:
+                raise ValueError(
+                    f"duplicate skill name {name}: {skills[name].relative_to(ROOT)} "
+                    f"and {path.relative_to(ROOT)}"
+                )
+            skills[name] = path
+            if root == COLLECTION:
+                maps[name] = SOURCE_MAPS / path.parent.relative_to(root).with_suffix(".md")
+    if not maps:
+        raise ValueError("no skills found under skills/<category>/<skill>/")
+    return skills, maps, directories
 
 
 def sources(path):
@@ -72,13 +103,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skills", nargs="*", help="local skill names (default: all)")
     args = parser.parse_args()
-    maps = {
-        p.parent.name: SKILL / "references" / p.parent.relative_to(COLLECTION).with_suffix(".md")
-        for p in COLLECTION.glob("*/*/SKILL.md")
-    }
+    try:
+        _, maps, _ = inventory()
+    except ValueError as error:
+        parser.error(str(error))
     names = maps.keys()
     selected = set(args.skills) or names
-    if not names or selected - names:
+    if selected - names:
         parser.error(f"available skills: {', '.join(sorted(names))}")
 
     failed = False
