@@ -79,24 +79,49 @@ def sources(path):
 def compare(repo, groups):
     with TemporaryDirectory() as directory:
         def git(*args):
-            return subprocess.check_output(["git", *args], cwd=directory, text=True)
+            try:
+                return subprocess.check_output(["git", *args], cwd=directory, text=True)
+            except subprocess.CalledProcessError as error:
+                raise RuntimeError(f"git {args[0]} exited with status {error.returncode}") from error
 
         git("init", "--bare", "--quiet")
         url = f"https://github.com/{repo}.git"
         git("fetch", "--quiet", "--depth=1", "--no-tags", url, "HEAD")
         head = git("rev-parse", "FETCH_HEAD").strip()
-        previous = {sha for _, sha, _ in groups} - {head}
-        if previous:
-            git("fetch", "--quiet", "--depth=1", "--no-tags", url, *sorted(previous))
+        unavailable = {}
+        for sha in sorted({sha for _, sha, _ in groups} - {head}):
+            try:
+                git("fetch", "--quiet", "--depth=1", "--no-tags", url, sha)
+            except (OSError, RuntimeError) as error:
+                unavailable[sha] = f"cannot fetch {sha}: {error}. Check the pinned commit."
         print(f"{repo} at {head}")
-        for name, sha, paths in groups:
-            for path in paths:
-                git("cat-file", "-e", f"{sha}:{path}")
-            patch = git("diff", "--no-color", "--no-ext-diff", "--no-textconv", sha, head, "--", *paths)
+        failed = False
+        for source, sha, paths in groups:
+            label = f"{source.stem} ({source})"
+            if sha in unavailable:
+                print(f"{repo}: {label}: {unavailable[sha]}", file=sys.stderr)
+                failed = True
+                continue
+            try:
+                for path in paths:
+                    operation = f"verify {sha}:{path}"
+                    git("cat-file", "-e", f"{sha}:{path}")
+                operation = f"diff {sha} against {head}"
+                patch = git(
+                    "diff", "--no-color", "--no-ext-diff", "--no-textconv", sha, head, "--", *paths
+                )
+            except (OSError, RuntimeError, UnicodeDecodeError) as error:
+                print(
+                    f"{repo}: {label}: cannot {operation}: {error}. Check the source path and pin.",
+                    file=sys.stderr,
+                )
+                failed = True
+                continue
             if patch:
-                print(f"\n{name} since {sha}\n{patch}")
+                print(f"\n{label} since {sha}\n{patch}")
             else:
-                print(f"  {name}: unchanged")
+                print(f"  {label}: unchanged")
+        return failed
 
 
 def main():
@@ -115,16 +140,18 @@ def main():
     failed = False
     repos = {}
     for name in sorted(selected):
+        source = maps[name].relative_to(ROOT)
         try:
             for repo, sha, paths in sources(maps[name]):
-                repos.setdefault(repo, []).append((name, sha, paths))
+                repos.setdefault(repo, []).append((source, sha, paths))
         except (OSError, ValueError) as error:
-            print(f"{name}: cannot read source map: {error}", file=sys.stderr)
+            print(f"{name} ({source}): cannot read source map: {error}", file=sys.stderr)
             failed = True
     for repo, groups in repos.items():
         try:
-            compare(repo, groups)
-        except (OSError, subprocess.CalledProcessError) as error:
+            if compare(repo, groups):
+                failed = True
+        except (OSError, RuntimeError) as error:
             print(f"{repo}: comparison incomplete: {error}", file=sys.stderr)
             failed = True
     return int(failed)
