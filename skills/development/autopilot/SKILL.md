@@ -37,7 +37,7 @@ Build, verify and commit one small unit at a time, including review fixes. Test 
 
 Stack dependent follow-ups on the PRs they build on. Review and publish in dependency order so each follow-up can use its parent's branch as the base.
 
-Run `review-loop` on each change against its base branch. If the review ends without approval, stop and bring the unresolved issues to the user.
+Run a separate `review-loop` for each planned PR against its base branch. Run these loops in parallel for independent PRs. If the review ends without approval, stop and bring the unresolved issues to the user.
 
 After approval, use `pull-request` to push the branch, open the PR and monitor it. Share the links and say which PRs are ready and which need the user's attention.
 

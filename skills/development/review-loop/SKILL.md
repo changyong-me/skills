@@ -5,7 +5,7 @@ description: Get an independent code review and fix confirmed issues. Use when t
 
 # Review loop
 
-Ask one independent subagent at a time to review your changes before or after opening a PR. Don't push during the loop. If review fixes start to expand the diff substantially, stop immediately and ask the user before continuing.
+Use one independent reviewer at a time per review loop. Don't push during the loop. If review fixes start to expand the diff substantially, stop immediately and ask the user before continuing.
 
 Run up to three rounds. Allow up to five for security, authentication, permissions, data loss or concurrency, or when the user asks.
 
