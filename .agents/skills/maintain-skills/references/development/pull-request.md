@@ -19,3 +19,7 @@
 - `Opening a PR` and `Babysit` support GitHub and Origin. This skill uses the GitHub CLI only.
 - `Babysit` offers three modes. This skill keeps only continuous monitoring of a PR or stack until it's ready to merge.
 - `Babysit` handles review threads before CI. This skill waits for required approvals but leaves review threads out of monitoring.
+
+## Additions
+
+- Link dependent PRs with `gh stack link` so GitHub applies the stack base's required reviews and status checks to each PR.

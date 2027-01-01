@@ -13,6 +13,8 @@ If the change depends on another PR, use that PR's branch as the base. Check the
 
 [Write the title and body](#write-the-title-and-body) from the final diff. When asked to publish, push the branch and open the PR ready for review with `gh pr create --base <base-branch>` without `--draft`.
 
+After opening a dependent PR, run `gh stack link --base <trunk> <pr-number>...` with all open PR numbers in the chain, from bottom to top. Verify the order on GitHub. If stacking is unavailable, keep the parent branches as bases and report that no stack was created.
+
 ## Write the title and body
 
 Use `type(scope): subject` for the title. Name the relevant function, type or component when it identifies the change. Skip the preamble and keep the following three sections under 40 lines in total.
