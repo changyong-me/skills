@@ -18,5 +18,3 @@
 
 - `improve-codebase-architecture` uses one explorer. The audit runs three reviewers in parallel, one per principle skill.
 - `improve-codebase-architecture` ends with an HTML report, a top pick and an interview. The audit ends with written findings.
-- `improve-codebase-architecture` checks for conflicts with architecture decision records. The audit omits this step so it works without those records.
-- `improve-codebase-architecture` separates files and benefits. The audit includes them in `Evidence` and `Solution`, respectively.

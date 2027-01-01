@@ -4,7 +4,7 @@
 
 [cursor/plugins](https://github.com/cursor/plugins/tree/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1)
 
-- `pstack/skills/poteto-help/references/prompting.md` Briefly stating the goal, completion check, evidence, facts and constraints. Leaving the steps to the workflow and withholding hypotheses until the agent restates the problem.
+- `pstack/skills/poteto-help/references/prompting.md` Goals, success criteria, evidence, constraints and when to share suspected causes.
 - `pstack/skills/swarm/SKILL.md` Self-contained assignments, separate outputs for parallel work and reports covering every defect the agent can demonstrate.
 - `pstack/skills/principle-guard-the-context-window/SKILL.md` Summarizing large inputs for the main conversation.
 

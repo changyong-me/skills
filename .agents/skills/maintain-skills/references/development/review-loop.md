@@ -8,8 +8,7 @@
 
 ## Overrides
 
-- `sol-loop` selects a default reviewer model. `review-loop` leaves model selection to the caller.
-- `sol-loop` adds a review record above the model attribution when pushing to a PR. `review-loop` reports the outcome to the user and leaves the PR body unchanged.
+- `sol-loop` adds a review record to the PR body on push. `review-loop` reports the outcome to the user and leaves the PR body unchanged.
 
 ## Additions
 

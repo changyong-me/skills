@@ -25,7 +25,7 @@ For each change, decide whether to adopt, decline or defer it. Adopt fixes and s
 Keep the source map at `references/<category>/<skill>.md`. Use these sections in order and omit empty optional sections.
 
 - `Sources` lists the files that directly supplied rules the skill still uses. Pin each repository link to the last reviewed commit. When sources overlap, check the original decision or diff to identify which file supplied the rule.
-- `Overrides` records deliberate changes to upstream rules, including rules the skill rejects. State the upstream rule and the local decision.
+- `Overrides` pairs an upstream rule with the local decision it would undo. Skip features outside the skill's scope.
 - `Additions` records rules introduced locally. State what each rule requires and why the skill needs it. Skip wording changes and examples that only illustrate an existing rule.
 
 ## Apply and verify changes
