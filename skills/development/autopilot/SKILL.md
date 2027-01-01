@@ -35,7 +35,7 @@ Build, verify and commit one small unit at a time, including review fixes. Test 
 
 ## Review and open PRs
 
-Stack dependent follow-ups on the PRs they build on. Review and publish in dependency order so each follow-up can use its parent's branch as the base.
+Group commits into PRs so each PR delivers one change with its own evidence. Branch independent PRs from trunk. Stack a follow-up only on the PR that provides the change it needs. Review and publish in dependency order.
 
 Run a separate `review-loop` for each planned PR against its base branch. Run these loops in parallel for independent PRs. If the review ends without approval, stop and bring the unresolved issues to the user.
 

@@ -5,6 +5,7 @@
 [cursor/plugins](https://github.com/cursor/plugins/tree/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1)
 
 - `pstack/skills/poteto-mode/playbooks/feature.md` Design ownership, planning, delegation, interface testing, incremental commits and stacked PRs.
+- `pstack/skills/poteto-mode/playbooks/multi-phase-plan.md` One change with its own evidence per PR, independent branches off trunk and dependency order for stacked PRs.
 
 ## Overrides
 
