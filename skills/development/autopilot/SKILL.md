@@ -21,7 +21,7 @@ Record these four tasks in the plan and update them at each phase boundary. Keep
 
 ## Delegate implementation
 
-Give closely coupled changes to one owner along with the four plan items. Have that owner run independent steps in parallel once prerequisites are met. Delegate in parallel yourself only when the outputs are independent.
+Give closely coupled work, such as one feature or one migration, to a single owner along with the four plan items. Have that owner run independent steps in parallel once prerequisites are met. Delegate in parallel yourself only when the outputs are independent.
 
 Start a fresh subagent for each assignment. Use `delegation` to specify the files in scope, the chosen design and the success criteria. Wait for results without sending a standby reply.
 
